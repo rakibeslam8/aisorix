@@ -2,6 +2,7 @@
 // Ledger lives in public.token_usage, accessed through usage_get / usage_add (service role only).
 
 import { normalizePlan, type PlanId } from "./planLimits.ts";
+import { isSubscriptionCurrent, sweepExpiredThrottled } from "./subscriptionStatus.ts";
 
 export const USER_WINDOW_DAYS = 30;
 export const GUEST_WINDOW_DAYS = 30;
@@ -59,18 +60,24 @@ export async function addUsage(admin: Admin, key: string, tokens: number, window
   }
 }
 
-/** The plan comes from the database, never from the browser. Non-active subscriptions count as free. */
+/**
+ * The plan comes from the database, never from the browser. Subscriptions that are not active, or whose
+ * paid period ended more than the grace period ago, count as free. Also expires lapsed subscriptions
+ * for everyone (at most once every 10 minutes per instance) so the other functions that look the
+ * plan up with `status = 'active'` stop treating them as paid.
+ */
 export async function getEffectivePlan(admin: Admin, userId: string): Promise<PlanId> {
   try {
+    await sweepExpiredThrottled(admin);
     const { data } = await admin
       .from("subscriptions")
-      .select("plan_id")
+      .select("plan_id, status, current_period_end")
       .eq("user_id", userId)
       .eq("status", "active")
       .order("created_at", { ascending: false })
-      .limit(1)
-      .maybeSingle();
-    return normalizePlan(data?.plan_id);
+      .limit(5);
+    const current = (Array.isArray(data) ? data : []).find((s: { status?: string; current_period_end?: string | null }) => isSubscriptionCurrent(s));
+    return normalizePlan(current?.plan_id);
   } catch (err) {
     console.error("getEffectivePlan failed, treating as free", err);
     return "free";

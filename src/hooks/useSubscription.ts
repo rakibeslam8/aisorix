@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "./useAuth";
 import type { UserPlan } from "@/stores/chatStore";
+import { isSubscriptionCurrent } from "@/lib/subscriptionStatus";
 
 interface Subscription {
   plan_id: string;
@@ -44,7 +45,8 @@ export const useSubscription = (): UseSubscriptionReturn => {
         console.error("Error fetching subscription:", error);
       }
 
-      setSubscription(data || null);
+      // A paid period that ended (beyond the grace period) is no longer a paid plan.
+      setSubscription(data && isSubscriptionCurrent(data) ? data : null);
     } catch (err) {
       console.error("Error fetching subscription:", err);
     } finally {

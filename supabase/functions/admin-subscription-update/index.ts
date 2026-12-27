@@ -18,6 +18,18 @@ Deno.serve(async (req) => {
   if (action === "set_status" && status) update.status = status;
   if (action === "cancel") update.status = "cancelled";
 
+  // Granting or re-activating a plan from the admin must come with a valid paid period, otherwise the
+  // expiry sweep would immediately take it away again (the old period end is usually in the past).
+  const grantsAccess = (action === "change_plan" && plan_id) || (action === "set_status" && status === "active");
+  if (grantsAccess) {
+    const end = prev.current_period_end ? Date.parse(prev.current_period_end) : NaN;
+    if (Number.isNaN(end) || end < Date.now()) {
+      const now = new Date();
+      update.current_period_start = now.toISOString();
+      update.current_period_end = new Date(now.getTime() + 30 * 86_400_000).toISOString();
+    }
+  }
+
   if (Object.keys(update).length === 0) return jsonResponse({ error: "No-op" }, 400);
 
   const { data: updated, error } = await ctx.service.from("subscriptions").update(update).eq("id", id).select().single();

@@ -1,5 +1,6 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { redeemCoupon } from "../_shared/coupons.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -209,6 +210,7 @@ const handler = async (req: Request): Promise<Response> => {
     let trustedAmount = 0;
     let trustedCurrency = callbackData.currency || 'BDT';
     let trustedBillingCycle: 'monthly' | 'yearly' = 'monthly';
+    let trustedCouponCode: string | null = null;
     let intentLookupKey = callbackData.tran_id;
 
     if (callbackData.status === 'success') {
@@ -296,6 +298,7 @@ const handler = async (req: Request): Promise<Response> => {
       trustedAmount = Number(intent.amount);
       trustedCurrency = intent.currency || trustedCurrency;
       trustedBillingCycle = (intent.billing_cycle as 'monthly' | 'yearly') || 'monthly';
+      trustedCouponCode = ((intent.metadata as { coupon_code?: string } | null)?.coupon_code) ?? null;
 
       // Replace whatever the client/IPN told us with the trusted values.
       callbackData.user_id = trustedUserId;
@@ -509,6 +512,9 @@ const handler = async (req: Request): Promise<Response> => {
 
       if (historyError) {
         console.error("Error recording payment history:", historyError);
+      } else if (trustedCouponCode) {
+        // The duplicate-transaction check above guarantees this runs once per payment.
+        await redeemCoupon(supabase, trustedCouponCode);
       }
 
       // Send confirmation email
