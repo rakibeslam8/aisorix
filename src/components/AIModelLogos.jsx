@@ -11,7 +11,7 @@ import metaIcon from '@/assets/icons/meta.png';
 import perplexityIcon from '@/assets/icons/perplexity.png';
 import kimiIcon from '@/assets/icons/kimi.png';
 import mistralIcon from '@/assets/icons/mistral.png';
-import sorixLogo from '@/assets/logo.png';
+import sorixLogo from '@/assets/logo.svg';
 
 // Theme-aware icon component
 const ThemedIcon = ({ src, alt, className = "w-6 h-6", invertInDark = false, invertInLight = false }) => {

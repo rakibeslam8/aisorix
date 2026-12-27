@@ -1,7 +1,7 @@
 import React from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { ChatGPTLogo, ClaudeLogo, GeminiLogo, DeepSeekLogo, GrokLogo, QwenLogo, LlamaLogo, PerplexityLogo, KimiLogo, MistralLogo, SorixLogo } from './AIModelLogos';
-import logo from '../assets/logo.png';
+import logo from '../assets/logo.svg';
 
 const Workflow = () => {
   const { t } = useLanguage();
@@ -89,11 +89,8 @@ const Workflow = () => {
         {/* Center Logo */}
         <div className="flex justify-center mb-8 sm:mb-10">
           <div className="relative group">
-            {/* Outer glow ring */}
-            <div className="absolute -inset-4 sm:-inset-6 bg-gradient-to-r from-primary/20 via-orange-600/20 to-primary/20 rounded-full blur-xl animate-pulse-slow" />
-            
             {/* Main logo container */}
-            <div className="relative w-28 h-28 sm:w-36 sm:h-36 md:w-44 md:h-44 futuristic-card rounded-3xl flex items-center justify-center p-4 sm:p-6 group-hover:shadow-glow-lg transition-all duration-500">
+            <div className="relative w-28 h-28 sm:w-36 sm:h-36 md:w-44 md:h-44 flex items-center justify-center p-2">
               <img src={logo} alt="AI Sorix" className="w-full h-full object-contain" />
             </div>
             

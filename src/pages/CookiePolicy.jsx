@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import { useLanguage } from "../contexts/LanguageContext";
 import SEOHead from "@/components/SEOHead";
-import logo from "../assets/logo.png";
+import logo from "../assets/logo.svg";
 
 const CookiePolicy = () => {
   const { language } = useLanguage();
