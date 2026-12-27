@@ -9,7 +9,7 @@ import { Smile, Meh, Frown, MessageSquare } from "lucide-react";
 export default function AdminFeedback() {
   const [data, setData] = useState<any>(null);
   useEffect(() => { invokeAdmin("admin-feedback-list").then(setData).catch(() => {}); }, []);
-  if (!data) return <div className="text-sm text-slate-500">Loading…</div>;
+  if (!data) return <div className="text-sm text-muted-foreground">Loading…</div>;
   const npsTone = data.summary.nps >= 30 ? "positive" : data.summary.nps >= 0 ? "default" : "danger";
 
   return (
@@ -23,24 +23,24 @@ export default function AdminFeedback() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <ChartCard title="Rating distribution">
           <div className="h-64">
-            <ResponsiveContainer><BarChart data={data.ratingDist}><CartesianGrid stroke="#f1f5f9" /><XAxis dataKey="rating" /><YAxis /><Tooltip /><Bar dataKey="count" fill="#1A6FD8" radius={[6,6,0,0]} /></BarChart></ResponsiveContainer>
+            <ResponsiveContainer><BarChart data={data.ratingDist}><CartesianGrid stroke="#f1f5f9" /><XAxis dataKey="rating" /><YAxis /><Tooltip /><Bar dataKey="count" fill="#ff7522" radius={[6,6,0,0]} /></BarChart></ResponsiveContainer>
           </div>
         </ChartCard>
         <ChartCard title="By feature">
           <div className="h-64">
-            <ResponsiveContainer><BarChart data={data.byFeature} layout="vertical"><CartesianGrid stroke="#f1f5f9" /><XAxis type="number" /><YAxis dataKey="feature" type="category" width={100} /><Tooltip /><Bar dataKey="count" fill="#00B4D8" radius={[0,6,6,0]} /></BarChart></ResponsiveContainer>
+            <ResponsiveContainer><BarChart data={data.byFeature} layout="vertical"><CartesianGrid stroke="#f1f5f9" /><XAxis type="number" /><YAxis dataKey="feature" type="category" width={100} /><Tooltip /><Bar dataKey="count" fill="#e55f0f" radius={[0,6,6,0]} /></BarChart></ResponsiveContainer>
           </div>
         </ChartCard>
       </div>
       <ChartCard title="Recent comments" subtitle={`${data.recent.length} latest`}>
         <div className="space-y-3 max-h-96 overflow-y-auto">
           {data.recent.filter((r: any) => r.comment).map((r: any) => (
-            <Card key={r.id} className="p-3 bg-slate-50 border-slate-200">
-              <div className="flex items-center gap-2 text-xs text-slate-500 mb-1"><MessageSquare className="w-3 h-3" /> {r.feature} · {r.rating ? `${r.rating}★` : ""} {r.nps != null ? `NPS ${r.nps}` : ""} · {new Date(r.created_at).toLocaleDateString()}</div>
-              <p className="text-sm text-slate-700">{r.comment}</p>
+            <Card key={r.id} className="p-3 bg-muted border-border">
+              <div className="flex items-center gap-2 text-xs text-muted-foreground mb-1"><MessageSquare className="w-3 h-3" /> {r.feature} · {r.rating ? `${r.rating}★` : ""} {r.nps != null ? `NPS ${r.nps}` : ""} · {new Date(r.created_at).toLocaleDateString()}</div>
+              <p className="text-sm text-foreground">{r.comment}</p>
             </Card>
           ))}
-          {!data.recent.some((r: any) => r.comment) && <p className="text-sm text-slate-500">No comments yet.</p>}
+          {!data.recent.some((r: any) => r.comment) && <p className="text-sm text-muted-foreground">No comments yet.</p>}
         </div>
       </ChartCard>
     </div>

@@ -12,8 +12,8 @@ const Features = () => {
       desc: language === 'en'
         ? 'Your virtual AI OS — delegate complex multi-step tasks to an intelligent agent that plans, executes, and delivers results autonomously.'
         : 'আপনার ভার্চুয়াল AI OS — জটিল মাল্টি-স্টেপ কাজ একটি বুদ্ধিমান এজেন্টকে দিন যে পরিকল্পনা করে, সম্পাদন করে এবং স্বয়ংক্রিয়ভাবে ফলাফল দেয়।',
-      gradient: "from-cyan-500 to-teal-500",
-      bgGradient: "from-cyan-500/10 to-teal-500/10",
+      gradient: "from-orange-400 to-orange-600",
+      bgGradient: "from-orange-400/10 to-orange-600/10",
       comingSoon: false
     },
     {
@@ -22,8 +22,8 @@ const Features = () => {
       desc: language === 'en'
         ? 'Smart agricultural AI — crop planning, climate analytics, pest detection, and yield optimization for modern farming.'
         : 'স্মার্ট কৃষি AI — ফসল পরিকল্পনা, জলবায়ু বিশ্লেষণ, পোকা সনাক্তকরণ এবং আধুনিক কৃষির জন্য ফলন অপ্টিমাইজেশন।',
-      gradient: "from-green-500 to-lime-500",
-      bgGradient: "from-green-500/10 to-lime-500/10",
+      gradient: "from-orange-400 to-orange-600",
+      bgGradient: "from-orange-400/10 to-orange-600/10",
       comingSoon: false
     },
     {
@@ -32,8 +32,8 @@ const Features = () => {
       desc: language === 'en'
         ? 'Upload reports and symptoms — receive clinical-grade analysis and actionable health insights within seconds.'
         : 'রিপোর্ট ও লক্ষণ আপলোড করুন — সেকেন্ডের মধ্যে ক্লিনিক্যাল-গ্রেড বিশ্লেষণ ও কার্যকর স্বাস্থ্য ইনসাইট পান।',
-      gradient: "from-emerald-500 to-teal-500",
-      bgGradient: "from-emerald-500/10 to-teal-500/10",
+      gradient: "from-orange-400 to-orange-600",
+      bgGradient: "from-orange-400/10 to-orange-600/10",
       comingSoon: false
     },
     {
@@ -42,8 +42,8 @@ const Features = () => {
       desc: language === 'en'
         ? 'AI-powered presentation builder — generate stunning slide decks from a single prompt with auto-generated visuals.'
         : 'AI চালিত প্রেজেন্টেশন বিল্ডার — একটি প্রম্পট থেকে অটো-জেনারেটেড ভিজ্যুয়াল সহ চমৎকার স্লাইড ডেক তৈরি করুন।',
-      gradient: "from-cyan-500 to-blue-600",
-      bgGradient: "from-cyan-500/10 to-blue-600/10",
+      gradient: "from-orange-400 to-orange-600",
+      bgGradient: "from-orange-400/10 to-orange-600/10",
       comingSoon: false
     },
     {
@@ -52,8 +52,8 @@ const Features = () => {
       desc: language === 'en'
         ? 'Generate cinematic videos from text, images, or reference clips with 11+ frontier video models — Grok, Kling, Veo, Sora, and more.'
         : 'টেক্সট, ইমেজ বা রেফারেন্স ক্লিপ থেকে সিনেমাটিক ভিডিও তৈরি করুন — Grok, Kling, Veo, Sora সহ ১১+ ফ্রন্টিয়ার ভিডিও মডেল দিয়ে।',
-      gradient: "from-fuchsia-500 to-pink-500",
-      bgGradient: "from-fuchsia-500/10 to-pink-500/10",
+      gradient: "from-orange-500 to-orange-700",
+      bgGradient: "from-orange-500/10 to-orange-700/10",
       comingSoon: false
     },
     {
@@ -62,8 +62,8 @@ const Features = () => {
       desc: language === 'en'
         ? 'Transform your ideas into stunning visuals. Generate high-quality images from text using advanced AI models like Flux.2.'
         : 'আপনার ভাবনাকে বাস্তবে রূপ দিন। উন্নত AI মডেল (যেমন Flux.2) ব্যবহার করে টেক্সট থেকে তৈরি করুন অত্যাশ্চর্য সব ছবি।',
-      gradient: "from-cyan-500 to-blue-500",
-      bgGradient: "from-cyan-500/10 to-blue-500/10",
+      gradient: "from-orange-400 to-orange-600",
+      bgGradient: "from-orange-400/10 to-orange-600/10",
       comingSoon: false
     },
     {
@@ -72,8 +72,8 @@ const Features = () => {
       desc: language === 'en'
         ? 'Assemble your elite AI team — domain-specific experts in medicine, law, engineering, and strategy working in concert.'
         : 'আপনার এলিট AI টিম তৈরি করুন — চিকিৎসা, আইন, প্রকৌশল ও কৌশলে ডোমেইন-নির্দিষ্ট বিশেষজ্ঞরা একসাথে কাজ করছে।',
-      gradient: "from-blue-500 to-cyan-500",
-      bgGradient: "from-blue-500/10 to-cyan-500/10",
+      gradient: "from-orange-400 to-orange-600",
+      bgGradient: "from-orange-400/10 to-orange-600/10",
       comingSoon: false
     },
     {
@@ -82,8 +82,8 @@ const Features = () => {
       desc: language === 'en'
         ? 'AI-powered diagram and flowchart generator — create professional diagrams from text prompts with export to PNG, SVG, PDF.'
         : 'AI চালিত ডায়াগ্রাম ও ফ্লোচার্ট জেনারেটর — টেক্সট প্রম্পট থেকে পেশাদার ডায়াগ্রাম তৈরি করুন, PNG, SVG, PDF এ এক্সপোর্ট করুন।',
-      gradient: "from-violet-500 to-purple-600",
-      bgGradient: "from-violet-500/10 to-purple-600/10",
+      gradient: "from-orange-500 to-orange-700",
+      bgGradient: "from-orange-500/10 to-orange-700/10",
       comingSoon: false
     },
     {
@@ -102,8 +102,8 @@ const Features = () => {
       desc: language === 'en' 
         ? 'Unified AI interface — access ChatGPT, Gemini, DeepSeek, and 10+ models seamlessly. Switch models mid-conversation.'
         : 'ইউনিফাইড AI ইন্টারফেস — ChatGPT, Gemini, DeepSeek এবং ১০+ মডেল নির্বিঘ্নে অ্যাক্সেস করুন। কথোপকথনের মাঝে মডেল সুইচ করুন।',
-      gradient: "from-purple-500 to-pink-500",
-      bgGradient: "from-purple-500/10 to-pink-500/10",
+      gradient: "from-orange-500 to-orange-700",
+      bgGradient: "from-orange-500/10 to-orange-700/10",
       comingSoon: false
     }
   ];
@@ -115,7 +115,7 @@ const Features = () => {
       desc: language === 'en' 
         ? "AI that understands nuance, tone, and context — delivering responses that feel natural and intuitive."
         : 'AI যা সূক্ষ্মতা, টোন এবং প্রসঙ্গ বোঝে — স্বাভাবিক ও স্বজ্ঞাত রেসপন্স দেয়।', 
-      gradient: "from-pink-500 to-rose-500" 
+      gradient: "from-orange-500 to-orange-700" 
     },
     { 
       icon: Brain, 
@@ -123,7 +123,7 @@ const Features = () => {
       desc: language === 'en'
         ? 'From code generation to creative writing, image analysis to deep research — one platform, limitless capability.'
         : 'কোড জেনারেশন থেকে সৃজনশীল লেখা, ইমেজ বিশ্লেষণ থেকে গভীর গবেষণা — এক প্ল্যাটফর্ম, সীমাহীন সক্ষমতা।', 
-      gradient: "from-purple-500 to-indigo-500" 
+      gradient: "from-orange-500 to-orange-600" 
     },
     { 
       icon: Zap, 
@@ -139,7 +139,7 @@ const Features = () => {
       desc: language === 'en'
         ? "Context-aware conversations that remember your preferences, past interactions, and project details across sessions."
         : 'প্রসঙ্গ-সচেতন কথোপকথন যা সেশন জুড়ে আপনার পছন্দ, পূর্ববর্তী ইন্টারঅ্যাকশন এবং প্রজেক্টের বিবরণ মনে রাখে।', 
-      gradient: "from-red-500 to-pink-500" 
+      gradient: "from-red-500 to-orange-700" 
     },
     { 
       icon: Shield, 
@@ -147,7 +147,7 @@ const Features = () => {
       desc: language === 'en'
         ? "End-to-end encrypted conversations. Your data is never stored, shared, or used for training."
         : 'এন্ড-টু-এন্ড এনক্রিপ্টেড কথোপকথন। আপনার ডেটা কখনো সংরক্ষণ, শেয়ার বা ট্রেনিংয়ে ব্যবহার হয় না।', 
-      gradient: "from-emerald-500 to-teal-500" 
+      gradient: "from-orange-400 to-orange-600" 
     },
     { 
       icon: Globe, 
@@ -155,7 +155,7 @@ const Features = () => {
       desc: language === 'en'
         ? 'Native-quality output in 50+ languages — seamless multilingual support for global teams and research.'
         : '৫০+ ভাষায় নেটিভ-কোয়ালিটি আউটপুট — গ্লোবাল টিম ও গবেষণার জন্য নির্বিঘ্ন বহুভাষিক সাপোর্ট।', 
-      gradient: "from-blue-500 to-cyan-500" 
+      gradient: "from-orange-400 to-orange-600" 
     }
   ];
 

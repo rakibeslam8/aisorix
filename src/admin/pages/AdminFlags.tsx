@@ -49,16 +49,16 @@ export default function AdminFlags() {
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <p className="text-sm text-slate-600">Toggle features in real time. Changes propagate instantly via Realtime.</p>
+        <p className="text-sm text-muted-foreground">Toggle features in real time. Changes propagate instantly via Realtime.</p>
         <Button onClick={() => setEditing({ key: "", description: "", enabled: false, rollout_percent: 100, audience: {} })}><Plus className="w-4 h-4 mr-1" /> New flag</Button>
       </div>
-      {loading ? <div className="text-sm text-slate-500">Loading…</div> : (
+      {loading ? <div className="text-sm text-muted-foreground">Loading…</div> : (
         <DataTable
           rows={flags}
           searchKeys={["key", "description"]}
           columns={[
             { key: "key", header: "Key", render: (r) => <span className="font-mono text-xs">{r.key}</span> },
-            { key: "description", header: "Description", render: (r) => <span className="text-sm text-slate-600">{r.description}</span> },
+            { key: "description", header: "Description", render: (r) => <span className="text-sm text-muted-foreground">{r.description}</span> },
             { key: "rollout_percent", header: "Rollout %", render: (r) => `${r.rollout_percent}%` },
             { key: "enabled", header: "Enabled", render: (r) => <Switch checked={r.enabled} onCheckedChange={(v) => toggle(r, v)} /> },
             { key: "actions", header: "", render: (r) => (
@@ -74,13 +74,13 @@ export default function AdminFlags() {
         <DialogContent>
           <DialogHeader><DialogTitle>{editing?.id ? "Edit flag" : "New flag"}</DialogTitle></DialogHeader>
           <div className="space-y-3">
-            <div><label className="text-xs text-slate-600">Key</label><Input value={editing?.key ?? ""} onChange={(e) => setEditing((p) => ({ ...p, key: e.target.value }))} placeholder="new_homepage" /></div>
-            <div><label className="text-xs text-slate-600">Description</label><Textarea value={editing?.description ?? ""} onChange={(e) => setEditing((p) => ({ ...p, description: e.target.value }))} /></div>
+            <div><label className="text-xs text-muted-foreground">Key</label><Input value={editing?.key ?? ""} onChange={(e) => setEditing((p) => ({ ...p, key: e.target.value }))} placeholder="new_homepage" /></div>
+            <div><label className="text-xs text-muted-foreground">Description</label><Textarea value={editing?.description ?? ""} onChange={(e) => setEditing((p) => ({ ...p, description: e.target.value }))} /></div>
             <div className="grid grid-cols-2 gap-3">
-              <div><label className="text-xs text-slate-600">Rollout %</label><Input type="number" min={0} max={100} value={editing?.rollout_percent ?? 100} onChange={(e) => setEditing((p) => ({ ...p, rollout_percent: Number(e.target.value) }))} /></div>
+              <div><label className="text-xs text-muted-foreground">Rollout %</label><Input type="number" min={0} max={100} value={editing?.rollout_percent ?? 100} onChange={(e) => setEditing((p) => ({ ...p, rollout_percent: Number(e.target.value) }))} /></div>
               <div className="flex items-end gap-2"><Switch checked={editing?.enabled ?? false} onCheckedChange={(v) => setEditing((p) => ({ ...p, enabled: v }))} /><span className="text-sm">Enabled</span></div>
             </div>
-            <div><label className="text-xs text-slate-600">Audience JSON</label><Textarea rows={4} className="font-mono text-xs" value={JSON.stringify(editing?.audience ?? {}, null, 2)} onChange={(e) => { try { setEditing((p) => ({ ...p, audience: JSON.parse(e.target.value) })); } catch {} }} /></div>
+            <div><label className="text-xs text-muted-foreground">Audience JSON</label><Textarea rows={4} className="font-mono text-xs" value={JSON.stringify(editing?.audience ?? {}, null, 2)} onChange={(e) => { try { setEditing((p) => ({ ...p, audience: JSON.parse(e.target.value) })); } catch {} }} /></div>
           </div>
           <DialogFooter><Button variant="outline" onClick={() => setEditing(null)}>Cancel</Button><Button onClick={save}>Save</Button></DialogFooter>
         </DialogContent>
