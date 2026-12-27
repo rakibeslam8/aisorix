@@ -41,7 +41,7 @@ function fakeAdmin(tables: { subscriptions?: any[]; coupons?: any[] }) {
     let patch: any = null;
     let limit = Infinity;
     const run = () => {
-      let hit = rows.filter((r) => filters.every((f) => f(r)));
+      const hit = rows.filter((r) => filters.every((f) => f(r)));
       if (patch) { hit.forEach((r) => Object.assign(r, patch)); calls.push(`update:${table}`); }
       return hit.slice(0, limit);
     };
