@@ -4,6 +4,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useChatStore, type UserPlan } from "@/stores/chatStore";
 import { supabase } from "@/integrations/supabase/client";
 import { useChatSync } from "@/hooks/useChatSync";
+import { isSubscriptionCurrent } from "@/lib/subscriptionStatus";
 
 interface ProtectedRouteProps {
   children: React.ReactNode;
@@ -29,14 +30,15 @@ const ProtectedRoute = ({ children }: ProtectedRouteProps) => {
 
       const { data: subscription } = await supabase
         .from("subscriptions")
-        .select("plan_id, status, tokens_used")
+        .select("plan_id, status, tokens_used, current_period_end")
         .eq("user_id", user.id)
         .eq("status", "active")
         .order("created_at", { ascending: false })
         .limit(1)
         .single();
 
-      const actualPlan: UserPlan = subscription?.plan_id as UserPlan || 'free';
+      const paid = subscription && isSubscriptionCurrent(subscription) ? subscription : null;
+      const actualPlan: UserPlan = paid?.plan_id as UserPlan || 'free';
       const dbTokensUsed = typeof (subscription as any)?.tokens_used === 'number' ? (subscription as any).tokens_used : storeUser.tokensUsed;
 
       const planTokenLimits: Record<UserPlan, number> = {
@@ -76,12 +78,12 @@ const ProtectedRoute = ({ children }: ProtectedRouteProps) => {
     const refresh = async () => {
       const { data: subscription } = await supabase
         .from("subscriptions")
-        .select("plan_id, status, tokens_used")
+        .select("plan_id, status, tokens_used, current_period_end")
         .eq("user_id", uid)
         .order("created_at", { ascending: false })
         .limit(1)
         .maybeSingle();
-      const isActive = (subscription as any)?.status === "active";
+      const isActive = isSubscriptionCurrent(subscription as any);
       const actualPlan: UserPlan = isActive
         ? ((subscription?.plan_id as UserPlan) || "free")
         : "free";

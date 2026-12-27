@@ -1,4 +1,5 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { escapeLike } from "../_shared/coupons.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -47,7 +48,7 @@ Deno.serve(async (req) => {
     const { data: coupon, error } = await admin
       .from("coupons")
       .select("code, percent_off, amount_off, max_redemptions, redeemed_count, expires_at, active")
-      .ilike("code", rawCode)
+      .ilike("code", escapeLike(rawCode))
       .maybeSingle();
 
     if (error) return json({ valid: false, error: "Lookup failed" }, 500);

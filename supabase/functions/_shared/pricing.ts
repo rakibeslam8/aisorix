@@ -6,6 +6,8 @@
 // Keep this table in sync with the `plans` array in src/components/Pricing.jsx.
 // Yearly price = monthly * 12 * 0.8 (20% discount), same formula as the UI.
 
+import { escapeLike } from "./coupons.ts";
+
 export type BillingCycle = "monthly" | "yearly";
 
 export const PLAN_MONTHLY_PRICE_BDT: Record<string, number> = {
@@ -17,7 +19,7 @@ export const PLAN_MONTHLY_PRICE_BDT: Record<string, number> = {
 };
 
 export function basePriceBdt(planId: unknown, cycle: unknown): number | null {
-  if (typeof planId !== "string" || !Object.hasOwn(PLAN_MONTHLY_PRICE_BDT, planId)) return null;
+  if (typeof planId !== "string" || !Object.prototype.hasOwnProperty.call(PLAN_MONTHLY_PRICE_BDT, planId)) return null;
   const monthly = PLAN_MONTHLY_PRICE_BDT[planId];
   if (cycle === "monthly") return monthly;
   if (cycle === "yearly") return Math.round(monthly * 12 * 0.8);
@@ -57,7 +59,7 @@ export async function resolveCharge(
     const { data: coupon, error } = await admin
       .from("coupons")
       .select("code, percent_off, amount_off, max_redemptions, redeemed_count, expires_at, active")
-      .ilike("code", code)
+      .ilike("code", escapeLike(code))
       .maybeSingle();
 
     if (error) return { ok: false, status: 500, error: "Coupon lookup failed" };

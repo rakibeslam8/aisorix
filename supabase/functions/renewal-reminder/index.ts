@@ -1,5 +1,6 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { expireLapsedSubscriptions } from "../_shared/subscriptionStatus.ts";
 
 const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
@@ -43,6 +44,9 @@ const handler = async (req: Request): Promise<Response> => {
     console.log("Starting renewal reminder check...");
 
     const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
+
+    // Move subscriptions whose paid period ended (plus grace) out of "active".
+    await expireLapsedSubscriptions(supabase);
 
     // Calculate date range for 3 days from now
     const now = new Date();

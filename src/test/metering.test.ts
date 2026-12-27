@@ -178,11 +178,21 @@ describe("ledger helpers", () => {
   });
 
   it("getEffectivePlan reads the DB plan and defaults to free", async () => {
-    const mk = (data: unknown) => ({
-      from: () => ({ select: () => ({ eq: () => ({ eq: () => ({ order: () => ({ limit: () => ({ maybeSingle: async () => ({ data }) }) }) }) }) }) }),
-    });
-    expect(await getEffectivePlan(mk({ plan_id: "pro" }), "u")).toBe("pro");
+    const mk = (row: Record<string, unknown> | null) => {
+      // chainable stand-in: select/eq/order/update/... return itself, limit() resolves the rows,
+      // awaiting the chain itself (the expiry sweep) resolves an empty update.
+      // deno-lint-ignore no-explicit-any
+      const b: any = {
+        select: () => b, eq: () => b, order: () => b, update: () => b, not: () => b, lt: () => b,
+        limit: async () => ({ data: row ? [row] : [] }),
+        then: (res: (v: unknown) => unknown) => res({ data: [], error: null }),
+      };
+      return { from: () => b };
+    };
+    const live = { status: "active", current_period_end: null };
+    expect(await getEffectivePlan(mk({ plan_id: "pro", ...live }), "u")).toBe("pro");
     expect(await getEffectivePlan(mk(null), "u")).toBe("free");
-    expect(await getEffectivePlan(mk({ plan_id: "hacker" }), "u")).toBe("free");
+    expect(await getEffectivePlan(mk({ plan_id: "hacker", ...live }), "u")).toBe("free");
   });
+
 });
