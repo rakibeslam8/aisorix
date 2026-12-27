@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { describe, it, expect, beforeEach, vi } from "vitest";
 import { meterUser, ttsTokens, sttTokens, FLAT_CHARGE } from "../../supabase/functions/_shared/meter";
 import { createRateLimiter, clientIp } from "../../supabase/functions/_shared/rateLimit";
