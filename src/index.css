@@ -578,3 +578,9 @@ textarea {
   }
 }
 
+
+/* The logo's ring is black, so give it a thin light edge on the dark theme to keep it visible. */
+.dark img[alt="AI Sorix"],
+.dark img[alt="AI Sorix Logo"] {
+  filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.9)) drop-shadow(0 0 2px rgba(255, 255, 255, 0.35));
+}
