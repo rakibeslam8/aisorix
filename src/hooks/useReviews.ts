@@ -84,8 +84,10 @@ export const useSubmitReview = () => {
           location: newReview.location,
           review: newReview.review,
           rating: newReview.rating,
-          verified: true,
-          status: "approved",
+          // Reviews wait for admin approval (Admin > Content > Reviews). The "verified" mark is set by the
+          // moderator when approving; the public page only shows approved reviews.
+          verified: false,
+          status: "pending",
           user_id: user.id,
         } as any)
         .select()
@@ -102,8 +104,8 @@ export const useSubmitReview = () => {
       // Invalidate queries to refetch reviews
       queryClient.invalidateQueries({ queryKey: ["reviews"] });
       toast({
-        title: "Review Submitted!",
-        description: "Thank you for sharing your experience with us.",
+        title: "Review submitted!",
+        description: "Thank you! It will appear on the site once our team has approved it.",
       });
     },
     onError: (error: Error) => {

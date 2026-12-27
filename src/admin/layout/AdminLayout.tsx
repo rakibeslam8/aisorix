@@ -44,6 +44,7 @@ const groups: NavGroup[] = [
   { label: "CONTENT", items: [
     { to: "/admin/content/flags", icon: FileText, label: "Feature Flags", minRole: "manager" },
     { to: "/admin/content/announcements", icon: FileText, label: "Announcements", minRole: "manager" },
+    { to: "/admin/content/reviews", icon: FileText, label: "Reviews" },
     { to: "/admin/content/prompts", icon: FileText, label: "Prompt Templates", minRole: "manager" },
   ]},
 
