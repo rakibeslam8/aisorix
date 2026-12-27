@@ -1,6 +1,8 @@
 // Unified Sorix Agent backend: legacy OAuth tools (Gmail/Telegram/Calendar/Drive/FB/LinkedIn/WhatsApp)
 // + Browserless web automation + custom HTTP. Streams real telemetry tied to cowork_tasks.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { meterUser } from "../_shared/meter.ts";
+import { estimateTokens, messagesTokens } from "../_shared/usage.ts";
 import { openrouterChatWithFallback } from "../_shared/openrouter.ts";
 import { TOOL_SCHEMAS as LEGACY_TOOL_SCHEMAS, TOOL_UI as LEGACY_TOOL_UI, executeTool as executeLegacyTool } from "../_shared/agentTools.ts";
 
@@ -148,6 +150,10 @@ Deno.serve(async (req) => {
       );
     }
 
+    // Draw from the same monthly token allowance as chat (this endpoint was never metered).
+    const meter = await meterUser(admin, user.id, corsHeaders);
+    if (meter.blocked) return meter.blocked;
+
     const { messages = [], model } = await req.json();
 
     // Connected via legacy OAuth (user_connections)
@@ -203,6 +209,7 @@ Always do the work — never tell the user to copy/paste. After tools succeed, r
             }
             const j = await r.json();
             const msg = j.choices?.[0]?.message ?? {};
+            await meter.charge(j.usage?.total_tokens ?? (messagesTokens(convo) + estimateTokens(String(msg.content ?? ""))));
             const calls = msg.tool_calls as any[] | undefined;
 
             if (calls?.length) {

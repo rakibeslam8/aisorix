@@ -1,6 +1,7 @@
 // Edge function: Text-to-Speech via OpenRouter (x-ai/grok-voice-tts-1.0, with fallback).
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 import { createClient } from 'npm:@supabase/supabase-js@2';
+import { meterUser, ttsTokens } from '../_shared/meter.ts';
 import { decode as base64Decode } from 'https://deno.land/std@0.224.0/encoding/base64.ts';
 
 const PRIMARY_MODEL = Deno.env.get('OPENROUTER_TTS_MODEL') || 'x-ai/grok-voice-tts-1.0';
@@ -88,6 +89,18 @@ Deno.serve(async (req) => {
       });
     }
 
+    // Draw from the same monthly token allowance as chat. Out of tokens => tell the client to use the free browser fallback.
+    const meter = await meterUser(
+      createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!),
+      String(data.claims.sub),
+      corsHeaders,
+    );
+    if (meter.blocked) {
+      return new Response(JSON.stringify({ fallback: true, reason: 'token_limit' }), {
+        status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
     const apiKey = Deno.env.get('OPENROUTER_API_KEY');
     if (!apiKey) {
       // Tell the client to use its browser fallback instead of throwing.
@@ -111,6 +124,7 @@ Deno.serve(async (req) => {
       });
     }
 
+    await meter.charge(ttsTokens(text));
     return new Response(result.bytes, {
       status: 200,
       headers: {
