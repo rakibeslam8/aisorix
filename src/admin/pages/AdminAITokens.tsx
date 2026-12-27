@@ -12,7 +12,7 @@ interface Data {
   topUsers: Array<{ user_id: string; tokens: number; full_name: string | null }>;
 }
 
-const COLORS = ["#6366f1", "#06b6d4", "#10b981", "#f59e0b", "#ef4444", "#8b5cf6", "#ec4899", "#84cc16"];
+const COLORS = ["#ff7522", "#e55f0f", "#10b981", "#f59e0b", "#ef4444", "#8b5cf6", "#ec4899", "#84cc16"];
 
 export default function AdminAITokens() {
   const [data, setData] = useState<Data | null>(null);
@@ -48,7 +48,7 @@ export default function AdminAITokens() {
               <XAxis dataKey="day" stroke="#64748b" fontSize={12} />
               <YAxis stroke="#64748b" fontSize={12} />
               <Tooltip contentStyle={{ background: "#fff", border: "1px solid #e2e8f0", color: "#0f172a" }} />
-              <Line type="monotone" dataKey="tokens" stroke="#6366f1" strokeWidth={2} dot={false} />
+              <Line type="monotone" dataKey="tokens" stroke="#ff7522" strokeWidth={2} dot={false} />
             </LineChart>
           </ResponsiveContainer>
         </div>

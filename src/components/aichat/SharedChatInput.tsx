@@ -347,7 +347,7 @@ const SharedChatInput = ({
           className={cn(
             "p-3 m-1.5 rounded-xl transition-all duration-200",
             input.trim() || streaming || attachments.length > 0
-              ? "bg-gradient-to-r from-primary to-accent text-primary-foreground hover:shadow-lg"
+              ? "bg-gradient-to-r from-primary to-orange-600 text-primary-foreground hover:shadow-lg"
               : "bg-muted text-muted-foreground",
             "disabled:opacity-50 disabled:cursor-not-allowed",
           )}

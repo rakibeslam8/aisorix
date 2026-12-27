@@ -15,7 +15,7 @@ const HelpCenterTab = () => {
   const [expandedFaq, setExpandedFaq] = useState<number | null>(null);
 
   const QUICK_LINKS = [
-    { id: 'getting-started', icon: Sparkles, label: bn ? 'শুরু করুন' : 'Getting Started', description: bn ? 'AI Sorix এর মূল বিষয়গুলো শিখুন' : 'Learn the basics of AI Sorix', color: 'from-primary to-accent' },
+    { id: 'getting-started', icon: Sparkles, label: bn ? 'শুরু করুন' : 'Getting Started', description: bn ? 'AI Sorix এর মূল বিষয়গুলো শিখুন' : 'Learn the basics of AI Sorix', color: 'from-primary to-orange-600' },
     { id: 'features', icon: Zap, label: bn ? 'ফিচার গাইড' : 'Features Guide', description: bn ? 'সকল উপলব্ধ ফিচার দেখুন' : 'Explore all available features', color: 'from-amber-500 to-orange-500' },
     { id: 'billing', icon: CreditCard, label: bn ? 'বিলিং ও প্ল্যান' : 'Billing & Plans', description: bn ? 'সাবস্ক্রিপশন ও পেমেন্ট সহায়তা' : 'Subscription and payment help', color: 'from-green-500 to-emerald-500' },
     { id: 'security', icon: Shield, label: bn ? 'গোপনীয়তা ও নিরাপত্তা' : 'Privacy & Security', description: bn ? 'আমরা কিভাবে আপনার ডেটা সুরক্ষিত রাখি' : 'How we protect your data', color: 'from-blue-500 to-cyan-500' },
@@ -61,7 +61,7 @@ const HelpCenterTab = () => {
       {/* Header */}
       <div className="mb-4 sm:mb-6">
         <div className="flex items-center gap-2 sm:gap-3 mb-2">
-          <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center">
+          <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-gradient-to-br from-primary to-orange-600 flex items-center justify-center">
             <HelpCircle className="w-4 h-4 sm:w-5 sm:h-5 text-primary-foreground" />
           </div>
           <div>
@@ -161,9 +161,9 @@ const HelpCenterTab = () => {
         </div>
 
         {/* Contact Card */}
-        <div className={cn('p-4 sm:p-5 rounded-2xl', 'bg-gradient-to-br from-primary/10 to-accent/10 border border-primary/20')}>
+        <div className={cn('p-4 sm:p-5 rounded-2xl', 'bg-gradient-to-br from-primary/10 to-orange-600/10 border border-primary/20')}>
           <div className="flex items-start gap-3">
-            <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center flex-shrink-0">
+            <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-primary to-orange-600 flex items-center justify-center flex-shrink-0">
               <MessageCircle className="w-5 h-5 sm:w-6 sm:h-6 text-primary-foreground" />
             </div>
             <div className="flex-1">

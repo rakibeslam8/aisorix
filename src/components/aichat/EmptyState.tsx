@@ -53,7 +53,7 @@ const EmptyState = ({ userName }: EmptyStateProps) => {
       >
         {/* Logo with Model Icon */}
         <div className="relative mb-4 sm:mb-5">
-          <div className="absolute inset-0 rounded-full blur-2xl scale-150 bg-gradient-to-r from-primary/20 to-accent/20" />
+          <div className="absolute inset-0 rounded-full blur-2xl scale-150 bg-gradient-to-r from-primary/20 to-orange-600/20" />
           <div className="relative w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16">
             <ModelIcon 
               modelId={selectedModel} 

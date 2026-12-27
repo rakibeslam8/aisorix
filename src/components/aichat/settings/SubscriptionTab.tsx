@@ -401,7 +401,7 @@ const SubscriptionTab: React.FC = () => {
               </button>
 
               <div className="text-center mb-6">
-                <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-primary to-accent flex items-center justify-center mx-auto mb-4">
+                <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-primary to-orange-600 flex items-center justify-center mx-auto mb-4">
                   <Gift className="w-8 h-8 text-primary-foreground" />
                 </div>
                 <h3 className="text-xl font-bold text-foreground">{bn ? 'অপেক্ষা করুন! আমাদের একটি বিশেষ অফার আছে' : 'Wait! We have a special offer'}</h3>
@@ -410,7 +410,7 @@ const SubscriptionTab: React.FC = () => {
                 </p>
               </div>
 
-              <div className="p-5 rounded-2xl bg-gradient-to-br from-primary/10 to-accent/10 border-2 border-primary/30">
+              <div className="p-5 rounded-2xl bg-gradient-to-br from-primary/10 to-orange-600/10 border-2 border-primary/30">
                 <div className="flex items-center justify-between mb-4">
                   <span className="text-sm font-medium text-primary">{bn ? 'সীমিত সময়ের অফার' : 'Limited Time Offer'}</span>
                   <span className="px-3 py-1 rounded-full bg-primary text-primary-foreground text-xs font-bold">
@@ -437,7 +437,7 @@ const SubscriptionTab: React.FC = () => {
                 <button
                   onClick={handleAcceptOffer}
                   disabled={isLoading === 'offer'}
-                  className="w-full py-3 rounded-xl bg-gradient-to-r from-primary to-accent text-primary-foreground font-medium hover:shadow-lg transition-all flex items-center justify-center gap-2"
+                  className="w-full py-3 rounded-xl bg-gradient-to-r from-primary to-orange-600 text-primary-foreground font-medium hover:shadow-lg transition-all flex items-center justify-center gap-2"
                 >
                   {isLoading === 'offer' ? (
                     <Loader2 className="w-5 h-5 animate-spin" />

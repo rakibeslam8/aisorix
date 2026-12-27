@@ -41,7 +41,7 @@ export default function ScholarsContactCTA() {
               >
                 {t("যেকোনো প্রয়োজনে", "For anything you need")}
                 <br />
-                <span style={{ color: "#60A5FA" }}>{t("যোগাযোগ করুন", "get in touch")}</span>
+                <span style={{ color: "#ffa066" }}>{t("যোগাযোগ করুন", "get in touch")}</span>
               </h2>
               <p className="mt-4 text-sm sm:text-base text-white/70 leading-relaxed max-w-md">
                 {t(

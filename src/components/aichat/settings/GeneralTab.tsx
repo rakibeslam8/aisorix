@@ -35,7 +35,7 @@ const GeneralTab = () => {
       {/* Header */}
       <div className="mb-4 sm:mb-8">
         <div className="flex items-center gap-2 sm:gap-3 mb-2">
-          <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center">
+          <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-gradient-to-br from-primary to-orange-600 flex items-center justify-center">
             <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 text-primary-foreground" />
           </div>
           <div>
@@ -84,7 +84,7 @@ const GeneralTab = () => {
                   <div className={cn(
                     'w-9 h-9 sm:w-12 sm:h-12 rounded-lg sm:rounded-xl flex items-center justify-center transition-all duration-200',
                     isActive
-                      ? 'bg-gradient-to-br from-primary to-accent'
+                      ? 'bg-gradient-to-br from-primary to-orange-600'
                       : 'bg-muted'
                   )}>
                     <Icon className={cn(
