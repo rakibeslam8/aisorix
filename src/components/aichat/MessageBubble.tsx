@@ -134,16 +134,15 @@ const MessageBubble = memo(({ message, isStreaming, isLast, onEditAndResend }: M
       {...wrapperProps}
       className={cn(
         'group relative w-full',
-        isUser ? 'py-3 sm:py-4' : 'py-4 sm:py-6',
-        isAssistant && (theme === 'dark' ? 'bg-muted/10' : 'bg-muted/30')
+        isUser ? 'pt-4 pb-2 sm:pt-6' : 'py-3 sm:py-4'
       )}
       onMouseEnter={() => !isUser && setShowActions(true)}
       onMouseLeave={() => !isUser && setShowActions(false)}
     >
       <div className="max-w-3xl mx-auto px-3 sm:px-4">
         {isUser ? (
-          <div className="flex flex-col items-end gap-0">
-            <div className="relative max-w-[90%] sm:max-w-[85%]">
+          <div className="flex flex-col items-start gap-0">
+            <div className="relative max-w-full sm:max-w-[92%]">
               {isEditing ? (
                 <div className="flex flex-col gap-2">
                   <textarea
@@ -175,11 +174,11 @@ const MessageBubble = memo(({ message, isStreaming, isLast, onEditAndResend }: M
                 <div
                   onClick={() => setShowActions(prev => !prev)}
                   className={cn(
-                    'px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-2xl cursor-pointer select-none',
-                    theme === 'dark' ? 'bg-primary/20 text-foreground' : 'bg-primary/10 text-foreground'
+                    'px-4 sm:px-5 py-3 rounded-2xl cursor-pointer select-none border border-border/60',
+                    'bg-secondary/70 text-foreground'
                   )}
                 >
-                  <p className="whitespace-pre-wrap break-words leading-relaxed text-[15px]">{message.content}</p>
+                  <p className="whitespace-pre-wrap break-words leading-relaxed text-[16px]">{message.content}</p>
                   
                   {message.attachments && message.attachments.length > 0 && (
                     <div className="flex flex-wrap gap-2 mt-2">
@@ -207,25 +206,18 @@ const MessageBubble = memo(({ message, isStreaming, isLast, onEditAndResend }: M
           </div>
         ) : (
           <div className="flex gap-3 sm:gap-4">
-            <div className="flex-shrink-0 mt-0.5">
-              <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center overflow-hidden">
-                <ModelIcon modelId={messageModelId} modelName={messageModelName} size="lg" showGlow={false} theme={theme} />
-              </div>
-            </div>
-            
             <div className="flex-1 min-w-0 space-y-2">
-              <div className="flex items-center gap-2">
-                <span className="text-sm font-semibold text-foreground">{messageModelName}</span>
+              <div className="flex items-center gap-2 text-muted-foreground">
+                <span className="w-5 h-5 rounded-full flex items-center justify-center overflow-hidden shrink-0">
+                  <ModelIcon modelId={messageModelId} modelName={messageModelName} size="xs" showGlow={false} theme={theme} />
+                </span>
+                <span className="text-xs font-medium">{messageModelName}</span>
                 {isStreaming && isLast && message.content && (
-                  <div className="flex items-center">
-                    <span className="px-2 py-0.5 text-xs rounded-full bg-green-500/10 text-green-500">
-                      {bn ? 'লিখছে' : 'Writing'}
-                    </span>
-                  </div>
+                  <span className="text-xs text-primary">{bn ? 'লিখছে…' : 'Writing…'}</span>
                 )}
               </div>
               
-              <div className="text-foreground">
+              <div className="text-foreground chat-serif">
                 {message.content ? (
                   <MarkdownRenderer content={message.content} />
                 ) : (
@@ -243,7 +235,7 @@ const MessageBubble = memo(({ message, isStreaming, isLast, onEditAndResend }: M
               )}
               
               {message.content && !isStreaming && (
-                <div className={cn("flex items-center gap-0.5 pt-2 transition-opacity duration-150", (showActions || isMobile) ? "opacity-100" : "opacity-0")}>
+                <div className={cn("flex items-center gap-0.5 pt-2 transition-opacity duration-150", (showActions || isMobile || isLast) ? "opacity-100" : "opacity-0")}>
                   <ActionButton onClick={handleCopy} active={copied} activeColor="text-green-500" tooltip={bn ? 'কপি' : 'Copy'} theme={theme}>
                     {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                   </ActionButton>
