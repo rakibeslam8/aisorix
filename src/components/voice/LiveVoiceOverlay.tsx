@@ -279,7 +279,7 @@ const LiveVoiceOverlay: React.FC<LiveVoiceOverlayProps> = ({ isOpen, onClose }) 
 
           {/* Title */}
           <div className="text-center">
-            <p className="text-sm font-medium text-white/90">AI Sorix</p>
+            <p className="text-sm brand-wordmark text-white/90">AI Sorix</p>
             <motion.p 
               className="text-sm font-bold text-amber-400 uppercase tracking-wider"
               animate={{

@@ -205,7 +205,7 @@ const MobileSidebar = ({ isOpen, onClose, onNewChat }: MobileSidebarProps) => {
             <div className="flex items-center gap-2">
               <img src={sorixLogo} alt="AI Sorix" className="w-8 h-8" />
               <div className="leading-tight">
-                <h1 className="font-bold text-foreground text-[13px] flex items-center gap-1.5">
+                <h1 className="brand-wordmark text-foreground text-[15px] flex items-center gap-1.5">
                   AI Sorix
                   {isPaidUser && <PlanBadge plan={user.plan as PlanType} />}
                 </h1>

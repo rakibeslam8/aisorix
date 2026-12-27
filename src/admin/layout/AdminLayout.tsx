@@ -115,7 +115,7 @@ export default function AdminLayout() {
           <div className="flex items-center gap-1.5">
             <img src={logo} alt="AI Sorix" className="w-9 h-9 object-contain" />
             <div className="leading-tight">
-              <div className="text-sm font-bold admin-sidebar-fg" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>AI Sorix</div>
+              <div className="text-base brand-wordmark admin-sidebar-fg">AI Sorix</div>
               <div className="text-[10px] admin-sidebar-fg/70 uppercase tracking-wider opacity-70">Admin</div>
             </div>
           </div>

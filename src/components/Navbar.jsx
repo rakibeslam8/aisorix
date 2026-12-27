@@ -302,7 +302,7 @@ const Navbar = () => {
                         {/* Logo */}
                         <Link to="/" className="flex items-center gap-1.5 group relative z-10">
                             <img src={logo} alt="AI Sorix" className="w-9 h-9 sm:w-12 sm:h-12 object-contain" />
-                            <span className="text-lg sm:text-2xl font-bold text-foreground tracking-tight">AI Sorix</span>
+                            <span className="text-lg sm:text-2xl brand-wordmark text-foreground">AI Sorix</span>
                         </Link>
 
                         {/* Desktop Mega-Menu Nav */}
@@ -517,7 +517,7 @@ const Navbar = () => {
                             <div className="flex items-center justify-between px-6 py-5 border-b border-border/30">
                                 <div className="flex items-center gap-1.5">
                                     <img src={logo} alt="AI Sorix" className="w-8 h-8 object-contain" />
-                                    <span className="text-lg font-bold text-foreground">AI Sorix</span>
+                                    <span className="text-lg brand-wordmark text-foreground">AI Sorix</span>
                                 </div>
                                 <button
                                     onClick={() => setMobileMenuOpen(false)}
