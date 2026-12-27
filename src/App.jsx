@@ -59,6 +59,7 @@ const AdminInvoices = React.lazy(() => import("./admin/pages/AdminInvoices"));
 const AdminCoupons = React.lazy(() => import("./admin/pages/AdminCoupons"));
 const AdminFlags = React.lazy(() => import("./admin/pages/AdminFlags"));
 const AdminAnnouncements = React.lazy(() => import("./admin/pages/AdminAnnouncements"));
+const AdminReviews = React.lazy(() => import("./admin/pages/AdminReviews"));
 const AdminPrompts = React.lazy(() => import("./admin/pages/AdminPrompts"));
 const AdminTickets = React.lazy(() => import("./admin/pages/AdminTickets"));
 const AdminFeedback = React.lazy(() => import("./admin/pages/AdminFeedback"));
@@ -204,6 +205,7 @@ const App = () => (
                   <Route path="revenue/coupons" element={<AdminCoupons />} />
                   <Route path="content/flags" element={<AdminFlags />} />
                   <Route path="content/announcements" element={<AdminAnnouncements />} />
+                  <Route path="content/reviews" element={<AdminReviews />} />
                   <Route path="content/prompts" element={<AdminPrompts />} />
                   <Route path="support/tickets" element={<AdminTickets />} />
                   <Route path="feedback" element={<AdminFeedback />} />
