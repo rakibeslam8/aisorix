@@ -3,18 +3,18 @@ import { ArrowLeft, Stethoscope, Leaf, Crown, Presentation, Workflow, Palette, L
 import SEOHead from "@/components/SEOHead";
 
 const tools = [
-  { id: "health", name: "Sorix Health", desc: "AI health analysis assistant", icon: Stethoscope, route: "/health", gradient: "from-emerald-500 to-teal-500", free: true },
-  { id: "agro", name: "Sorix Agro", desc: "AI agriculture advisor", icon: Leaf, route: "/agro", gradient: "from-green-500 to-lime-500", free: true },
-  { id: "legends", name: "Sorix Legends", desc: "Chat with historical legends", icon: Crown, route: "/legends", gradient: "from-blue-500 to-cyan-500", free: false },
-  { id: "deck", name: "Sorix Deck", desc: "AI presentation generator", icon: Presentation, route: "/deck", gradient: "from-cyan-500 to-blue-500", free: false },
-  { id: "flowbuilder", name: "Sorix FlowBuilder", desc: "AI flowchart & diagram builder", icon: Workflow, route: "/flowbuilder", gradient: "from-violet-500 to-purple-500", free: false },
-  { id: "cineshoot", name: "Sorix Cineshoot", desc: "AI video generation from text, image & video", icon: Clapperboard, route: "/cineshoot", gradient: "from-fuchsia-500 to-pink-500", free: false },
-  { id: "imagine", name: "Sorix Imagine", desc: "AI image generation & editing", icon: Palette, route: "/imagine", gradient: "from-cyan-500 to-blue-500", free: false },
+  { id: "health", name: "Sorix Health", desc: "AI health analysis assistant", icon: Stethoscope, route: "/health", gradient: "from-orange-400 to-orange-600", free: true },
+  { id: "agro", name: "Sorix Agro", desc: "AI agriculture advisor", icon: Leaf, route: "/agro", gradient: "from-orange-400 to-orange-600", free: true },
+  { id: "legends", name: "Sorix Legends", desc: "Chat with historical legends", icon: Crown, route: "/legends", gradient: "from-orange-400 to-orange-600", free: false },
+  { id: "deck", name: "Sorix Deck", desc: "AI presentation generator", icon: Presentation, route: "/deck", gradient: "from-orange-400 to-orange-600", free: false },
+  { id: "flowbuilder", name: "Sorix FlowBuilder", desc: "AI flowchart & diagram builder", icon: Workflow, route: "/flowbuilder", gradient: "from-orange-500 to-orange-700", free: false },
+  { id: "cineshoot", name: "Sorix Cineshoot", desc: "AI video generation from text, image & video", icon: Clapperboard, route: "/cineshoot", gradient: "from-orange-500 to-orange-700", free: false },
+  { id: "imagine", name: "Sorix Imagine", desc: "AI image generation & editing", icon: Palette, route: "/imagine", gradient: "from-orange-400 to-orange-600", free: false },
   { id: "codex", name: "Sorix Codex", desc: "Project workspaces with VS Code explorer & GitHub sync", icon: FolderKanban, route: "/chat", gradient: "from-slate-600 to-slate-800", free: false },
 ];
 
 const comingSoon = [
-  { name: "Sorix Translate", desc: "AI translation tool", icon: Languages, gradient: "from-pink-500 to-rose-500" },
+  { name: "Sorix Translate", desc: "AI translation tool", icon: Languages, gradient: "from-orange-500 to-orange-700" },
   { name: "Sorix Music", desc: "AI music generator", icon: Music, gradient: "from-amber-500 to-yellow-500" },
 ];
 

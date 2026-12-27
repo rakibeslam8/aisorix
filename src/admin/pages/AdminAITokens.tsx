@@ -25,21 +25,21 @@ export default function AdminAITokens() {
   }, [days]);
 
   if (loading) return <div className="flex items-center justify-center py-20"><Loader2 className="w-6 h-6 animate-spin" /></div>;
-  if (!data) return <div className="text-slate-500">No data.</div>;
+  if (!data) return <div className="text-muted-foreground">No data.</div>;
 
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold">Token Usage</h1>
-          <p className="text-sm text-slate-500">Aggregate consumption across all AI features and models.</p>
+          <p className="text-sm text-muted-foreground">Aggregate consumption across all AI features and models.</p>
         </div>
-        <select value={days} onChange={(e) => setDays(parseInt(e.target.value, 10))} className="bg-slate-900 border border-slate-200 rounded-lg px-3 py-2 text-sm">
+        <select value={days} onChange={(e) => setDays(parseInt(e.target.value, 10))} className="bg-slate-900 border border-border rounded-lg px-3 py-2 text-sm">
           <option value={7}>Last 7 days</option><option value={30}>Last 30 days</option><option value={90}>Last 90 days</option>
         </select>
       </div>
 
-      <Card className="p-5 bg-white border-slate-200">
+      <Card className="p-5 bg-white border-border">
         <h3 className="font-semibold mb-4">Daily token consumption</h3>
         <div className="h-72">
           <ResponsiveContainer>
@@ -55,7 +55,7 @@ export default function AdminAITokens() {
       </Card>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <Card className="p-5 bg-white border-slate-200">
+        <Card className="p-5 bg-white border-border">
           <h3 className="font-semibold mb-4">By model</h3>
           <div className="h-72">
             <ResponsiveContainer>
@@ -70,24 +70,24 @@ export default function AdminAITokens() {
           </div>
         </Card>
 
-        <Card className="p-5 bg-white border-slate-200">
+        <Card className="p-5 bg-white border-border">
           <h3 className="font-semibold mb-4">Top users</h3>
           <Table>
             <TableHeader>
-              <TableRow className="border-slate-200">
+              <TableRow className="border-border">
                 <TableHead>User</TableHead><TableHead className="text-right">Tokens</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {data.topUsers.map((u) => (
-                <TableRow key={u.user_id} className="border-slate-200">
+                <TableRow key={u.user_id} className="border-border">
                   <TableCell>
                     <Link to={`/admin/users/${u.user_id}`} className="text-indigo-400 hover:underline">{u.full_name ?? u.user_id.slice(0, 8)}</Link>
                   </TableCell>
                   <TableCell className="text-right tabular-nums">{u.tokens.toLocaleString()}</TableCell>
                 </TableRow>
               ))}
-              {data.topUsers.length === 0 && <TableRow><TableCell colSpan={2} className="text-center text-slate-500 py-6">No data yet.</TableCell></TableRow>}
+              {data.topUsers.length === 0 && <TableRow><TableCell colSpan={2} className="text-center text-muted-foreground py-6">No data yet.</TableCell></TableRow>}
             </TableBody>
           </Table>
         </Card>

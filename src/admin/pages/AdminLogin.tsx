@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Loader2, Shield } from "lucide-react";
 import { toast } from "sonner";
+import logo from "@/assets/logo.svg";
 import { fetchAdminRoles, isAdminEmail } from "../lib/adminApi";
 
 export default function AdminLogin() {
@@ -45,32 +46,37 @@ export default function AdminLogin() {
   };
 
   return (
-    <div data-admin-theme className="min-h-screen flex items-center justify-center bg-gradient-to-br from-[#0A1628] via-[#0f1e36] to-[#0A1628] p-4">
-      <Card className="w-full max-w-md p-8 bg-slate-900/80 border-slate-800 backdrop-blur shadow-2xl">
-        <div className="flex flex-col items-center gap-3 mb-6">
-          <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#1A6FD8] to-[#00B4D8] flex items-center justify-center">
-            <Shield className="w-6 h-6 text-white" />
-          </div>
+    <div data-admin-theme className="relative min-h-screen flex items-center justify-center bg-background p-4 overflow-hidden">
+      <div className="absolute inset-0 bg-gradient-to-b from-primary/10 via-background to-background pointer-events-none" />
+      <div
+        className="absolute inset-0 opacity-[0.35] pointer-events-none [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]"
+        style={{ backgroundImage: "radial-gradient(hsl(var(--primary) / 0.28) 1px, transparent 1px)", backgroundSize: "22px 22px" }}
+      />
+      <Card className="relative w-full max-w-md p-8 bg-card border-border shadow-2xl shadow-primary/10">
+        <div className="flex flex-col items-center gap-3 mb-7">
+          <img src={logo} alt="AI Sorix" className="w-14 h-14 object-contain" />
           <div className="text-center">
-            <h1 className="text-xl font-bold text-white">AI Sorix Admin Portal</h1>
-            <p className="text-xs text-slate-400 mt-1">Restricted access · @aisorix.com only</p>
+            <h1 className="text-2xl brand-wordmark text-foreground">AI Sorix Admin</h1>
+            <p className="inline-flex items-center gap-1.5 text-xs text-muted-foreground mt-1.5">
+              <Shield className="w-3.5 h-3.5 text-primary" /> Restricted access · @aisorix.com only
+            </p>
           </div>
         </div>
         <form onSubmit={submit} className="space-y-4">
           <div className="space-y-2">
-            <Label className="text-slate-300">Email</Label>
-            <Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@aisorix.com" required className="bg-slate-800 border-slate-700 text-white" />
+            <Label htmlFor="admin-email">Email</Label>
+            <Input id="admin-email" type="email" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@aisorix.com" required />
           </div>
           <div className="space-y-2">
-            <Label className="text-slate-300">Password</Label>
-            <Input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required className="bg-slate-800 border-slate-700 text-white" />
+            <Label htmlFor="admin-password">Password</Label>
+            <Input id="admin-password" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required />
           </div>
-          <Button type="submit" disabled={busy} className="w-full bg-gradient-to-r from-[#1A6FD8] to-[#00B4D8] hover:opacity-90">
+          <Button type="submit" disabled={busy} className="w-full h-11 font-semibold">
             {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : "Sign in to Admin"}
           </Button>
         </form>
-        <div className="mt-6 text-center text-xs text-slate-500">
-          <Link to="/" className="hover:text-slate-300">← Back to main app</Link>
+        <div className="mt-6 text-center text-xs text-muted-foreground">
+          <Link to="/" className="hover:text-foreground">← Back to main app</Link>
         </div>
       </Card>
     </div>

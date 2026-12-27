@@ -52,7 +52,7 @@ export default function AdminUsers() {
     <div className="space-y-4">
       <Card className="p-4 flex flex-wrap items-center gap-3">
         <div className="relative flex-1 min-w-[220px]">
-          <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+          <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
           <Input
             className="pl-9"
             placeholder="Search by name or phone…"
@@ -70,7 +70,7 @@ export default function AdminUsers() {
         </Select>
         <Button variant="outline" onClick={() => { setPage(1); load(); }}>Apply</Button>
         <div className="flex-1" />
-        <div className="text-xs text-slate-500">Total: <span className="font-semibold text-slate-900">{total}</span></div>
+        <div className="text-xs text-muted-foreground">Total: <span className="font-semibold text-foreground">{total}</span></div>
         <Button variant="outline" size="sm" onClick={exportCsv}><Download className="w-4 h-4 mr-1" /> Export CSV</Button>
       </Card>
 
@@ -92,7 +92,7 @@ export default function AdminUsers() {
               <TableRow key={i}><TableCell colSpan={7}><Skeleton className="h-8" /></TableCell></TableRow>
             ))}
             {!loading && users.length === 0 && (
-              <TableRow><TableCell colSpan={7} className="text-center text-slate-500 py-10">No users found.</TableCell></TableRow>
+              <TableRow><TableCell colSpan={7} className="text-center text-muted-foreground py-10">No users found.</TableCell></TableRow>
             )}
             {!loading && users.map((u) => (
               <TableRow key={u.userId}>
@@ -101,8 +101,8 @@ export default function AdminUsers() {
                 <TableCell><Badge variant="outline">{u.plan}</Badge></TableCell>
                 <TableCell><Badge variant={u.status === "active" ? "secondary" : "destructive"}>{u.status}</Badge></TableCell>
                 <TableCell className="text-right text-xs tabular-nums">{u.tokensUsed.toLocaleString()}</TableCell>
-                <TableCell className="text-xs text-slate-500">{new Date(u.joined).toLocaleDateString()}</TableCell>
-                <TableCell><Link to={`/admin/users/${u.userId}`} className="text-[#1A6FD8] text-xs font-medium hover:underline">View →</Link></TableCell>
+                <TableCell className="text-xs text-muted-foreground">{new Date(u.joined).toLocaleDateString()}</TableCell>
+                <TableCell><Link to={`/admin/users/${u.userId}`} className="text-primary text-xs font-medium hover:underline">View →</Link></TableCell>
               </TableRow>
             ))}
           </TableBody>
@@ -110,7 +110,7 @@ export default function AdminUsers() {
       </Card>
 
       <div className="flex items-center justify-between text-sm">
-        <div className="text-slate-500">Page {page} of {totalPages}</div>
+        <div className="text-muted-foreground">Page {page} of {totalPages}</div>
         <div className="flex gap-2">
           <Button variant="outline" size="sm" disabled={page <= 1} onClick={() => setPage((p) => p - 1)}>Prev</Button>
           <Button variant="outline" size="sm" disabled={page >= totalPages} onClick={() => setPage((p) => p + 1)}>Next</Button>

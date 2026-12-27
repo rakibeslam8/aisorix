@@ -80,21 +80,21 @@ export default function AdminTickets() {
                   <SelectContent><SelectItem value="low">Low</SelectItem><SelectItem value="normal">Normal</SelectItem><SelectItem value="high">High</SelectItem><SelectItem value="urgent">Urgent</SelectItem></SelectContent>
                 </Select>
               </div>
-              <div className="space-y-2 max-h-72 overflow-y-auto border border-slate-200 rounded p-3 bg-slate-50">
+              <div className="space-y-2 max-h-72 overflow-y-auto border border-border rounded p-3 bg-muted">
                 {messages.map((m) => (
                   <div key={m.id} className={`p-2 rounded text-sm ${m.sender_type === "employee" ? "bg-sky-50 ml-6" : "bg-white mr-6"}`}>
-                    <div className="text-[10px] text-slate-500 mb-1">{m.sender_type} · {new Date(m.created_at).toLocaleString()}</div>
+                    <div className="text-[10px] text-muted-foreground mb-1">{m.sender_type} · {new Date(m.created_at).toLocaleString()}</div>
                     {m.content}
                   </div>
                 ))}
-                {!messages.length && <p className="text-xs text-slate-500">No messages yet.</p>}
+                {!messages.length && <p className="text-xs text-muted-foreground">No messages yet.</p>}
               </div>
               <div className="flex gap-2">
                 <Textarea rows={2} value={reply} onChange={(e) => setReply(e.target.value)} placeholder="Reply…" />
                 <Button onClick={sendReply}><Send className="w-4 h-4" /></Button>
               </div>
               <div>
-                <label className="text-xs text-slate-600">Internal notes (admin only)</label>
+                <label className="text-xs text-muted-foreground">Internal notes (admin only)</label>
                 <Textarea rows={3} value={notes} onChange={(e) => setNotes(e.target.value)} onBlur={() => patch({ internal_notes: notes })} />
               </div>
             </div>
