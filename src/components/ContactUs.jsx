@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Mail, MapPin, Phone, Send, MessageSquare, Clock, ExternalLink } from "lucide-react";
 import { useLanguage } from "../contexts/LanguageContext";
+import { supabase } from "@/integrations/supabase/client";
 
 const ContactUs = ({ onOpenChat }) => {
   const { language } = useLanguage();
@@ -9,6 +10,7 @@ const ContactUs = ({ onOpenChat }) => {
     email: "",
     subject: "",
     message: "",
+    website: "", // honeypot: real visitors never fill this
   });
 
   const handleChange = (e) => {
@@ -18,11 +20,28 @@ const ContactUs = ({ onOpenChat }) => {
     }));
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    // Create mailto link with form data
+  const [status, setStatus] = useState("idle"); // idle | sending | sent | error
+
+  const openMailFallback = () => {
     const mailtoLink = `mailto:support@aisorix.com?subject=${encodeURIComponent(formData.subject)}&body=${encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`)}`;
     window.location.href = mailtoLink;
+  };
+
+  // Sends the message to the admin (Admin > Feedback). If that fails, fall back to the mail app.
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (status === "sending") return;
+    setStatus("sending");
+    try {
+      const { data, error } = await supabase.functions.invoke("submit-contact", { body: formData });
+      if (error || !data?.ok) throw error || new Error(data?.error || "failed");
+      setStatus("sent");
+      setFormData({ name: "", email: "", subject: "", message: "", website: "" });
+    } catch (err) {
+      console.error("Contact form failed, opening mail app", err);
+      setStatus("error");
+      openMailFallback();
+    }
   };
 
   const contactInfo = [
@@ -232,12 +251,33 @@ const ContactUs = ({ onOpenChat }) => {
                     }
                   />
                 </div>
+                <input
+                  type="text"
+                  name="website"
+                  value={formData.website}
+                  onChange={handleChange}
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  className="hidden"
+                />
+                {status === "sent" && (
+                  <p role="status" className="text-sm text-primary">
+                    {language === "en" ? "Thanks! Your message was sent. We will reply by email." : "ধন্যবাদ! আপনার মেসেজ পাঠানো হয়েছে। আমরা ইমেইলে উত্তর দেব।"}
+                  </p>
+                )}
+                {status === "error" && (
+                  <p role="alert" className="text-sm text-destructive">
+                    {language === "en" ? "Could not send directly, so we opened your mail app instead." : "সরাসরি পাঠানো যায়নি, তাই আপনার মেইল অ্যাপ খোলা হয়েছে।"}
+                  </p>
+                )}
                 <button
                   type="submit"
+                  disabled={status === "sending"}
                   className="w-full gradient-primary py-4 rounded-xl font-semibold text-foreground flex items-center justify-center gap-2 shadow-glow hover:shadow-glow-lg transition-all duration-300 hover:scale-[1.02]"
                 >
                   <Send className="w-5 h-5" />
-                  {language === "en" ? "Send Message" : "মেসেজ পাঠান"}
+                  {status === "sending" ? (language === "en" ? "Sending..." : "পাঠানো হচ্ছে...") : language === "en" ? "Send Message" : "মেসেজ পাঠান"}
                 </button>
               </form>
             </div>
