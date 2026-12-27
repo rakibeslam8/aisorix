@@ -266,6 +266,32 @@ const planTokenLimits: Record<UserPlan, number> = {
   enterprise: 50000000,
 };
 
+const PLAN_KEYS: UserPlan[] = ['free', 'basic', 'pro', 'premium', 'premium_plus', 'max', 'enterprise'];
+
+/** Current monthly token limit for a plan (admin-edited values once applyPlanLimits has run). */
+export const getPlanTokenLimit = (plan: UserPlan): number => planTokenLimits[plan];
+
+/**
+ * Apply the limits the admin set in Admin > Settings > Limits (system_settings.limits, keys like
+ * "pro_tokens"). The server enforces these same numbers, so the usage bar must show them too.
+ * Anything that is not a positive number is ignored, so a bad value can never zero a limit.
+ * Returns true when something changed.
+ */
+export const applyPlanLimits = (raw: unknown): boolean => {
+  if (!raw || typeof raw !== 'object') return false;
+  const obj = raw as Record<string, unknown>;
+  let changed = false;
+  for (const plan of PLAN_KEYS) {
+    const v = obj[`${plan}_tokens`];
+    const n = typeof v === 'string' ? Number(v) : v;
+    if (typeof n === 'number' && Number.isFinite(n) && n > 0 && Math.floor(n) !== planTokenLimits[plan]) {
+      planTokenLimits[plan] = Math.floor(n);
+      changed = true;
+    }
+  }
+  return changed;
+};
+
 const defaultUser: User = {
   id: '1',
   name: 'Sorix User',
