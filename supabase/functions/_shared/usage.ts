@@ -35,6 +35,55 @@ export function messagesTokens(messages: Array<{ content?: unknown }>): number {
 // deno-lint-ignore no-explicit-any
 type Admin = any;
 
+// ---- Session window (N hours) ---------------------------------------------------------------
+/** Ledger key for the session window of a usage key (e.g. "u:<id>" -> "s|u:<id>"). */
+export const sessionKey = (key: string): string => `s|${key}`;
+
+export interface SessionUsage {
+  used: number;
+  /** ISO time the current window started, or null when no window is open. */
+  startedAt: string | null;
+}
+
+export async function getSessionUsage(admin: Admin, key: string, windowHours: number): Promise<SessionUsage | null> {
+  try {
+    const { data, error } = await admin.rpc("usage_get_h", { p_key: sessionKey(key), p_window_hours: windowHours });
+    if (error) throw error;
+    return { used: Number(data?.used ?? 0), startedAt: data?.started_at ?? null };
+  } catch (err) {
+    console.error("usage_get_h failed", key.split(":")[0], err);
+    return null;
+  }
+}
+
+export async function addSessionUsage(admin: Admin, key: string, tokens: number, windowHours: number): Promise<void> {
+  const t = Math.max(0, Math.round(tokens));
+  if (t === 0) return;
+  try {
+    const { error } = await admin.rpc("usage_add_h", { p_key: sessionKey(key), p_tokens: t, p_window_hours: windowHours });
+    if (error) throw error;
+  } catch (err) {
+    console.error("usage_add_h failed", key.split(":")[0], err);
+  }
+}
+
+/** When the session window that started at `startedAt` ends. */
+export const sessionResetsAt = (startedAt: string | null, windowHours: number, now: number = Date.now()): string =>
+  new Date((startedAt ? new Date(startedAt).getTime() : now) + windowHours * 3_600_000).toISOString();
+
+/** 429 body for a used-up session window (the browser shows a countdown instead of an upgrade wall). */
+export function sessionLimitBody(plan: string, limit: number, used: number, startedAt: string | null, windowHours: number) {
+  return {
+    error: "SESSION_LIMIT_REACHED",
+    message: `You've reached your ${windowHours}-hour usage limit. It resets soon, or upgrade for a higher limit.`,
+    plan,
+    limit,
+    used,
+    window_hours: windowHours,
+    resets_at: sessionResetsAt(startedAt, windowHours),
+  };
+}
+
 /** Current usage, or null if the ledger could not be read (callers fail open and log). */
 export async function getUsage(admin: Admin, key: string, windowDays: number): Promise<number | null> {
   try {

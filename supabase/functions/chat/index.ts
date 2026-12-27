@@ -1,11 +1,11 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { getPromptAddendum, withAdminPrompt } from "../_shared/promptTemplates.ts";
-import { getPlanLimits } from "../_shared/planLimits.ts";
+import { getPlanLimits, getSessionLimits } from "../_shared/planLimits.ts";
 import { modelPolicy } from "../_shared/models.ts";
 import {
   GUEST_WINDOW_DAYS, IP_LIMIT_MULTIPLIER, IP_WINDOW_DAYS, USER_WINDOW_DAYS,
-  addUsage, estimateTokens, getEffectivePlan, getUsage, ipUsageKey, messagesTokens, meterSse, remainingCharge,
+  addSessionUsage, addUsage, estimateTokens, getEffectivePlan, getSessionUsage, getUsage, ipUsageKey, sessionLimitBody, messagesTokens, meterSse, remainingCharge,
   type StreamSummary,
 } from "../_shared/usage.ts";
 
@@ -217,6 +217,17 @@ serve(async (req) => {
         : "You've reached your token limit for this period. Please upgrade your plan.");
     }
 
+    // Session window (e.g. 5 hours): a smaller allowance that resets on its own.
+    const sessionCfg = await getSessionLimits(admin);
+    const sessionLimit = isGuest ? sessionCfg.guest : sessionCfg.plans[plan];
+    const sessionBefore = await getSessionUsage(admin, usageKey, sessionCfg.windowHours);
+    if (sessionBefore !== null && sessionBefore.used >= sessionLimit) {
+      return new Response(
+        JSON.stringify(sessionLimitBody(plan, sessionLimit, sessionBefore.used, sessionBefore.startedAt, sessionCfg.windowHours)),
+        { status: 429, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
+
     // Guests also share a per-IP daily budget so changing x-guest-id does not reset the limit.
     let ipKey: string | null = null;
     if (isGuest) {
@@ -241,6 +252,7 @@ serve(async (req) => {
 
     const charge = async (tokens: number) => {
       await addUsage(admin, usageKey, tokens, windowDays);
+      await addSessionUsage(admin, usageKey, tokens, sessionCfg.windowHours);
       if (ipKey) await addUsage(admin, ipKey, tokens, IP_WINDOW_DAYS);
     };
 

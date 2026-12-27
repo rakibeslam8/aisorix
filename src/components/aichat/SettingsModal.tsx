@@ -10,7 +10,8 @@ import {
   HelpCircle, 
   FileText,
   ChevronRight,
-  Sparkles
+  Sparkles,
+  Gauge
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useChatStore } from '@/stores/chatStore';
@@ -26,8 +27,9 @@ import HelpCenterTab from './settings/HelpCenterTab';
 import TermsTab from './settings/TermsTab';
 import SubscriptionTab from './settings/SubscriptionTab';
 import PaymentHistoryTab from './settings/PaymentHistoryTab';
+import UsageTab from './settings/UsageTab';
 
-export type TabId = 'general' | 'profile' | 'plans' | 'subscription' | 'payment' | 'bug' | 'help' | 'terms';
+export type TabId = 'general' | 'usage' | 'profile' | 'plans' | 'subscription' | 'payment' | 'bug' | 'help' | 'terms';
 
 interface SettingsModalProps {
   isOpen: boolean;
@@ -49,6 +51,7 @@ const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, initialT
 
   const accountTabs: { id: TabId; label: string; icon: typeof Settings }[] = [
     { id: 'general', label: t.general, icon: Sparkles },
+    { id: 'usage', label: language === 'bn' ? 'ব্যবহার' : 'Usage', icon: Gauge },
     { id: 'plans', label: t.plansAndTokens, icon: CreditCard },
     { id: 'subscription', label: 'Subscription', icon: Receipt },
     { id: 'payment', label: 'Payment History', icon: Receipt },
@@ -65,6 +68,8 @@ const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, initialT
     switch (activeTab) {
       case 'general':
         return <GeneralTab />;
+      case 'usage':
+        return <UsageTab />;
       case 'profile':
         return <ProfileTab />;
       case 'plans':
@@ -90,24 +95,18 @@ const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, initialT
       <button
         key={tab.id}
         onClick={() => setActiveTab(tab.id)}
-        className={cn(
-          'w-full flex items-center gap-4 p-4 rounded-xl transition-all duration-200',
-          'bg-muted/30 hover:bg-muted/50 border border-border/50',
-          'text-left group'
-        )}
+        className="w-full flex items-center gap-3 py-3.5 text-left group border-b border-border/70 last:border-b-0"
       >
-        <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
-          <Icon className="w-5 h-5 text-primary" />
-        </div>
-        <span className="flex-1 font-medium text-foreground">{tab.label}</span>
-        <ChevronRight className="w-5 h-5 text-muted-foreground group-hover:text-foreground transition-colors" />
+        <Icon className="w-5 h-5 text-muted-foreground flex-shrink-0" />
+        <span className="flex-1 text-[15px] text-foreground">{tab.label}</span>
+        <ChevronRight className="w-4 h-4 text-muted-foreground group-hover:text-foreground transition-colors" />
       </button>
     );
   };
 
   if (!isOpen) return null;
 
-  // Mobile: Full screen with navigation
+  // Mobile: full screen, list -> page
   if (isMobile) {
     return (
       <AnimatePresence>
@@ -117,63 +116,52 @@ const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, initialT
           exit={{ opacity: 0 }}
           className="fixed inset-0 bg-background z-[100] flex flex-col"
         >
-          {/* Header */}
-          <div className="flex items-center justify-between p-4 border-b border-border">
+          <div className="flex items-center justify-between px-4 h-14 shrink-0">
             {activeTab ? (
-              <button
-                onClick={() => setActiveTab(null)}
-                className="flex items-center gap-2 text-foreground"
-              >
+              <button onClick={() => setActiveTab(null)} className="flex items-center gap-1 text-foreground -ml-1">
                 <ChevronRight className="w-5 h-5 rotate-180" />
-                <span className="font-medium">Back</span>
+                <span className="text-[15px]">{t.settings}</span>
               </button>
             ) : (
-              <h2 className="text-xl font-bold text-foreground">{t.settings}</h2>
+              <h2 className="chat-serif text-2xl text-foreground">{t.settings}</h2>
             )}
             <button
               onClick={onClose}
-              className="w-10 h-10 rounded-xl flex items-center justify-center hover:bg-muted transition-colors"
+              aria-label="Close"
+              className="w-9 h-9 rounded-lg flex items-center justify-center text-muted-foreground hover:bg-muted transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
           </div>
 
-          {/* Content */}
           <div className="flex-1 overflow-y-auto">
             <AnimatePresence mode="wait">
               {activeTab ? (
                 <motion.div
                   key={activeTab}
-                  initial={{ opacity: 0, x: 20 }}
+                  initial={{ opacity: 0, x: 16 }}
                   animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -20 }}
+                  exit={{ opacity: 0, x: -16 }}
                   transition={{ duration: 0.15 }}
-                  className="p-4"
+                  className="px-4 pb-8 pt-2"
                 >
                   {renderContent()}
                 </motion.div>
               ) : (
                 <motion.div
                   key="menu"
-                  initial={{ opacity: 0, x: -20 }}
+                  initial={{ opacity: 0, x: -16 }}
                   animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: 20 }}
+                  exit={{ opacity: 0, x: 16 }}
                   transition={{ duration: 0.15 }}
-                  className="p-4 space-y-6"
+                  className="px-4 pb-8 pt-2 space-y-7"
                 >
-                  {/* Account Section */}
-                  <div className="space-y-2">
-                    {accountTabs.map(renderTabButton)}
-                  </div>
-
-                  {/* Help & Support Section */}
+                  <div>{accountTabs.map(renderTabButton)}</div>
                   <div>
-                    <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider px-1 mb-3">
-                      HELP & SUPPORT
+                    <h3 className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-1">
+                      {language === 'bn' ? 'সহায়তা' : 'Help & support'}
                     </h3>
-                    <div className="space-y-2">
-                      {supportTabs.map(renderTabButton)}
-                    </div>
+                    <div>{supportTabs.map(renderTabButton)}</div>
                   </div>
                 </motion.div>
               )}
@@ -184,84 +172,74 @@ const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, initialT
     );
   }
 
-  // Desktop: Two-column layout
+  // Desktop: left nav + page
+  const NavItem = ({ tab }: { tab: { id: TabId; label: string; icon: typeof Settings } }) => {
+    const Icon = tab.icon;
+    const isActive = (activeTab ?? 'general') === tab.id;
+    return (
+      <button
+        onClick={() => setActiveTab(tab.id)}
+        className={cn(
+          'w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm transition-colors text-left',
+          isActive ? 'bg-muted text-foreground font-medium' : 'text-muted-foreground hover:bg-muted/60 hover:text-foreground'
+        )}
+      >
+        <Icon className="w-4 h-4 flex-shrink-0" />
+        <span className="truncate">{tab.label}</span>
+      </button>
+    );
+  };
+
   return (
     <AnimatePresence>
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[100] flex items-center justify-center p-4"
+        className="fixed inset-0 bg-black/45 backdrop-blur-[2px] z-[100] flex items-center justify-center p-4"
         onClick={onClose}
       >
         <motion.div
-          initial={{ opacity: 0, scale: 0.95, y: 20 }}
+          initial={{ opacity: 0, scale: 0.98, y: 8 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.95, y: 20 }}
+          exit={{ opacity: 0, scale: 0.98, y: 8 }}
+          transition={{ duration: 0.15 }}
           onClick={(e) => e.stopPropagation()}
-          className="bg-background rounded-2xl border border-border w-full max-w-4xl h-[80vh] flex overflow-hidden"
+          className="bg-background rounded-2xl border border-border shadow-2xl w-full max-w-4xl h-[80vh] flex overflow-hidden"
         >
-          {/* Sidebar */}
-          <div className="w-64 border-r border-border bg-muted/30 flex-shrink-0 flex flex-col">
-            {/* Header */}
-            <div className="flex items-center gap-2 p-4 border-b border-border">
-              <Settings className="w-5 h-5 text-primary" />
-              <h2 className="font-semibold">{t.settings}</h2>
+          <nav className="w-60 border-r border-border flex-shrink-0 flex flex-col">
+            <h2 className="chat-serif text-2xl text-foreground px-6 pt-6 pb-4">{t.settings}</h2>
+            <div className="flex-1 overflow-y-auto px-3 pb-4 space-y-5">
+              <div className="space-y-0.5">
+                {accountTabs.map((tab) => <NavItem key={tab.id} tab={tab} />)}
+              </div>
+              <div>
+                <p className="px-3 mb-1.5 text-xs font-medium uppercase tracking-wider text-muted-foreground/80">
+                  {language === 'bn' ? 'সহায়তা' : 'Help & support'}
+                </p>
+                <div className="space-y-0.5">
+                  {supportTabs.map((tab) => <NavItem key={tab.id} tab={tab} />)}
+                </div>
+              </div>
             </div>
+          </nav>
 
-            {/* Tabs */}
-            <div className="flex-1 overflow-y-auto p-3 space-y-1">
-              {[...accountTabs, ...supportTabs].map((tab) => {
-                const Icon = tab.icon;
-                const isActive = activeTab === tab.id;
-                
-                return (
-                  <button
-                    key={tab.id}
-                    onClick={() => setActiveTab(tab.id)}
-                    className={cn(
-                      'w-full flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-200',
-                      isActive
-                        ? 'bg-primary/10 text-primary'
-                        : 'hover:bg-muted text-muted-foreground hover:text-foreground'
-                    )}
-                  >
-                    <Icon className={cn(
-                      'w-4 h-4 flex-shrink-0',
-                      isActive ? 'text-primary' : 'text-muted-foreground'
-                    )} />
-                    <span className={cn(
-                      'text-sm font-medium',
-                      isActive ? 'text-primary' : 'text-foreground'
-                    )}>
-                      {tab.label}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Content Area */}
           <div className="flex-1 flex flex-col min-h-0 relative">
-            {/* Close button */}
             <button
               onClick={onClose}
-              className="absolute top-4 right-4 w-8 h-8 rounded-lg flex items-center justify-center hover:bg-muted transition-colors z-10"
+              aria-label="Close"
+              className="absolute top-4 right-4 w-8 h-8 rounded-lg flex items-center justify-center text-muted-foreground hover:bg-muted hover:text-foreground transition-colors z-10"
             >
               <X className="w-4 h-4" />
             </button>
-
-            {/* Tab Content */}
-            <div className="flex-1 overflow-y-auto p-6">
+            <div className="flex-1 overflow-y-auto px-8 py-8 sm:px-10">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeTab || 'general'}
-                  initial={{ opacity: 0, x: 10 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -10 }}
-                  transition={{ duration: 0.15 }}
-                  className="h-full"
+                  initial={{ opacity: 0, y: 4 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.12 }}
                 >
                   {activeTab ? renderContent() : <GeneralTab />}
                 </motion.div>

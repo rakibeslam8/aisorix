@@ -9,9 +9,10 @@
 // Uses the same ledger, plan limits and 30 day window as the `chat` function, so a user's
 // allowance is one number shared by every tool. A ledger error never blocks the user (fail open, logged).
 
-import { getPlanLimits } from "./planLimits.ts";
+import { getPlanLimits, getSessionLimits } from "./planLimits.ts";
 import {
-  USER_WINDOW_DAYS, addUsage, estimateTokens, getEffectivePlan, getUsage, meterSse, remainingCharge,
+  USER_WINDOW_DAYS, addSessionUsage, addUsage, estimateTokens, getEffectivePlan, getSessionUsage, getUsage, meterSse,
+  remainingCharge, sessionLimitBody,
   type StreamSummary,
 } from "./usage.ts";
 
@@ -36,8 +37,18 @@ export async function meterUser(admin: Admin, userId: string, cors: Record<strin
   const plan = await getEffectivePlan(admin, userId);
   const limit = limits.plans[plan];
   const used = await getUsage(admin, key, USER_WINDOW_DAYS);
+  const session = await getSessionLimits(admin);
+  const sessionLimit = session.plans[plan];
+  const sessionUsed = await getSessionUsage(admin, key, session.windowHours);
 
-  const blocked = used !== null && used >= limit
+  const sessionBlocked = sessionUsed !== null && sessionUsed.used >= sessionLimit
+    ? new Response(
+        JSON.stringify(sessionLimitBody(plan, sessionLimit, sessionUsed.used, sessionUsed.startedAt, session.windowHours)),
+        { status: 429, headers: { ...cors, "Content-Type": "application/json" } },
+      )
+    : null;
+
+  const blocked = sessionBlocked ?? (used !== null && used >= limit
     ? new Response(
         JSON.stringify({
           error: "TOKEN_LIMIT_REACHED",
@@ -47,10 +58,11 @@ export async function meterUser(admin: Admin, userId: string, cors: Record<strin
         }),
         { status: 429, headers: { ...cors, "Content-Type": "application/json" } },
       )
-    : null;
+    : null);
 
   const charge = async (tokens: number) => {
     await addUsage(admin, key, tokens, USER_WINDOW_DAYS);
+    await addSessionUsage(admin, key, tokens, session.windowHours);
   };
 
   return {
