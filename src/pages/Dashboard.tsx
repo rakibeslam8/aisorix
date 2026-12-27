@@ -104,7 +104,7 @@ const Dashboard = () => {
               <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center">
                 <Sparkles className="w-5 h-5 text-white" />
               </div>
-              <span className="font-bold text-lg text-foreground">AI Sorix</span>
+              <span className="brand-wordmark text-lg text-foreground">AI Sorix</span>
             </div>
 
             {/* Nav */}

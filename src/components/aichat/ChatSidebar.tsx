@@ -403,7 +403,7 @@ const ChatSidebar = ({ onNewChat }: ChatSidebarProps) => {
           <div className="flex items-center gap-2">
             <img src={sorixLogo} alt="AI Sorix" className="w-8 h-8" />
             <div>
-              <h1 className="font-bold text-foreground text-sm flex items-center gap-1.5">
+              <h1 className="brand-wordmark text-foreground text-base flex items-center gap-1.5">
                 AI Sorix
                 {isPaidUser && <PlanBadge plan={user.plan as PlanType} />}
               </h1>

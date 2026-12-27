@@ -148,7 +148,7 @@ const VerifyEmail = () => {
           <CardHeader className="text-center space-y-4">
             <Link to="/" className="inline-flex items-center justify-center gap-1.5 mx-auto">
               <img src={logo} alt="AI Sorix" className="w-12 h-12 object-contain" />
-              <span className="text-2xl font-bold text-foreground">AI Sorix</span>
+              <span className="text-2xl brand-wordmark text-foreground">AI Sorix</span>
             </Link>
             <div className="flex flex-col items-center gap-4">
               <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center">

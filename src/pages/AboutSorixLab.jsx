@@ -71,7 +71,7 @@ const AboutSorixLab = () => {
                 <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5 text-primary" />
               </div>
               <img src={logo} alt="AI Sorix" className="w-7 h-7 sm:w-8 sm:h-8 object-contain" />
-              <span className="text-base sm:text-lg font-bold text-foreground">AI Sorix</span>
+              <span className="text-base sm:text-lg brand-wordmark text-foreground">AI Sorix</span>
             </Link>
             <div className="flex items-center gap-2 text-xs text-muted-foreground bg-muted/50 px-3 py-1.5 rounded-full">
               <Rocket className="w-3.5 h-3.5" />
