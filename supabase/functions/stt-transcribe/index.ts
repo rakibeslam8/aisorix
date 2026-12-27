@@ -1,6 +1,7 @@
 // Edge function: Speech-to-Text via OpenRouter (google/chirp-3, with fallback).
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 import { createClient } from 'npm:@supabase/supabase-js@2';
+import { meterUser, sttTokens } from '../_shared/meter.ts';
 import { encode as base64Encode } from 'https://deno.land/std@0.224.0/encoding/base64.ts';
 
 const PRIMARY_MODEL = Deno.env.get('OPENROUTER_STT_MODEL') || 'google/chirp-3';
@@ -98,6 +99,18 @@ Deno.serve(async (req) => {
       });
     }
 
+    // Draw from the same monthly token allowance as chat. Out of tokens => tell the client to use the free browser fallback.
+    const meter = await meterUser(
+      createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!),
+      String(data.claims.sub),
+      corsHeaders,
+    );
+    if (meter.blocked) {
+      return new Response(JSON.stringify({ fallback: true, reason: 'token_limit', text: '' }), {
+        status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
     const apiKey = Deno.env.get('OPENROUTER_API_KEY');
     if (!apiKey) {
       return new Response(JSON.stringify({ fallback: true, reason: 'stt_not_configured', text: '' }), {
@@ -128,6 +141,7 @@ Deno.serve(async (req) => {
       });
     }
 
+    await meter.charge(sttTokens(file.size));
     return new Response(JSON.stringify({ text: result.text || '', model: usedModel }), {
       status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     });

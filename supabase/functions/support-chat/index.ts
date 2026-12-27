@@ -1,6 +1,10 @@
 // Sorix Support AI — premium-styled customer support
 // Public function (verify_jwt = false) so guests can also chat
 import { openrouterChatWithFallback } from "../_shared/openrouter.ts";
+import { clientIp, createRateLimiter } from "../_shared/rateLimit.ts";
+
+// Public endpoint that spends AI credits: at most 20 messages per visitor address every 10 minutes.
+const limiter = createRateLimiter(20, 10 * 60_000);
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -68,6 +72,13 @@ Deno.serve(async (req) => {
   }
 
   try {
+    if (!limiter.allow(clientIp(req.headers))) {
+      return new Response(
+        JSON.stringify({ reply: "⏳ You're sending messages very quickly.\n\n- ⚡ Please wait a few minutes and try again\n- 📧 Or email **support@aisorix.com**\n\n*— Sorix Support Team*" }),
+        { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
+
     const { messages } = await req.json();
 
     if (!Array.isArray(messages) || messages.length === 0) {

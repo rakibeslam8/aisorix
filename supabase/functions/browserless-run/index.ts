@@ -1,6 +1,7 @@
 // Runs a JS snippet in a remote Browserless cloud browser and returns the result.
 // Uses Browserless's REST /function endpoint so we don't need a local Playwright runtime.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { meterUser, FLAT_CHARGE } from "../_shared/meter.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -29,6 +30,14 @@ Deno.serve(async (req) => {
     );
     const { data: { user }, error: userErr } = await supabase.auth.getUser();
     if (userErr || !user) return json({ ok: false, code: "unauthorized" }, 401);
+
+    // Draw from the same monthly token allowance as chat (a browser run is charged a flat amount).
+    const meter = await meterUser(
+      createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!),
+      user.id,
+      corsHeaders,
+    );
+    if (meter.blocked) return meter.blocked;
 
     const { url, action, screenshot } = await req.json();
 
@@ -67,6 +76,7 @@ export default async function ({ page }) {
   ${screenshot ? `const shot = await page.screenshot({ encoding: "base64", fullPage: false });` : `const shot = null;`}
   return { data: { title, text, screenshot: shot } };
 }`;
+      await meter.charge(FLAT_CHARGE.browserRun);
       const r = await fetch(`${BROWSERLESS_HOST}/function?token=${encodeURIComponent(token)}`, {
         method: "POST",
         headers: { "Content-Type": "application/javascript" },

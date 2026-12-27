@@ -1,5 +1,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { meterUser } from "../_shared/meter.ts";
+import { messagesTokens } from "../_shared/usage.ts";
 import { getPromptAddendum, withAdminPrompt } from "../_shared/promptTemplates.ts";
 
 const corsHeaders = {
@@ -153,6 +155,14 @@ serve(async (req) => {
       );
     }
 
+    // Draw from the same monthly token allowance as chat (this endpoint was never metered).
+    const meter = await meterUser(
+      createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!),
+      user.id,
+      corsHeaders,
+    );
+    if (meter.blocked) return meter.blocked;
+
     // === STRUCTURED ANALYSIS MODE ===
     if (mode === 'structured_analysis') {
       let userContent = '';
@@ -202,6 +212,7 @@ serve(async (req) => {
 
           const data = await response.json();
           let content = data.choices?.[0]?.message?.content || '';
+          await meter.chargeCompletion(data.usage, messagesTokens(apiMessages), String(content));
 
           content = content.replace(/```json\s*/g, '').replace(/```\s*/g, '');
           content = content.replace(/<think>[\s\S]*?<\/think>/g, '');
@@ -261,12 +272,13 @@ serve(async (req) => {
     }
 
     if (stream) {
-      return new Response(response.body, {
+      return new Response(response.body!.pipeThrough(meter.sse(messagesTokens(processedMessages))), {
         headers: { ...corsHeaders, 'Content-Type': 'text/event-stream' },
       });
     }
 
     const data = await response.json();
+    await meter.chargeCompletion(data.usage, messagesTokens(processedMessages), String(data.choices?.[0]?.message?.content ?? ''));
     return new Response(JSON.stringify(data), {
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     });

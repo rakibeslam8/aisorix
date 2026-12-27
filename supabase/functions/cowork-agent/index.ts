@@ -1,4 +1,6 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
+import { meterUser } from "../_shared/meter.ts";
+import { estimateTokens, messagesTokens } from "../_shared/usage.ts";
 import { TOOL_SCHEMAS, TOOL_UI, executeTool } from "../_shared/agentTools.ts";
 
 const corsHeaders = {
@@ -62,6 +64,10 @@ Deno.serve(async (req: Request) => {
       );
     }
 
+    // Draw from the same monthly token allowance as chat (this endpoint was never metered).
+    const meter = await meterUser(createClient(supabaseUrl, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!), user.id, corsHeaders);
+    if (meter.blocked) return meter.blocked;
+
     const { messages, model } = await req.json();
 
     const encoder = new TextEncoder();
@@ -106,6 +112,7 @@ Deno.serve(async (req: Request) => {
             const json = await r.json();
             const choice = json.choices?.[0];
             const msg = choice?.message ?? {};
+            await meter.charge(json.usage?.total_tokens ?? (messagesTokens(convo) + estimateTokens(String(msg.content ?? ""))));
             const toolCalls = msg.tool_calls as any[] | undefined;
 
             if (toolCalls && toolCalls.length > 0) {
