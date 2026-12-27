@@ -90,7 +90,7 @@ const Workflow = () => {
         <div className="flex justify-center mb-8 sm:mb-10">
           <div className="relative group">
             {/* Outer glow ring */}
-            <div className="absolute -inset-4 sm:-inset-6 bg-gradient-to-r from-primary/20 via-accent/20 to-primary/20 rounded-full blur-xl animate-pulse-slow" />
+            <div className="absolute -inset-4 sm:-inset-6 bg-gradient-to-r from-primary/20 via-orange-600/20 to-primary/20 rounded-full blur-xl animate-pulse-slow" />
             
             {/* Main logo container */}
             <div className="relative w-28 h-28 sm:w-36 sm:h-36 md:w-44 md:h-44 futuristic-card rounded-3xl flex items-center justify-center p-4 sm:p-6 group-hover:shadow-glow-lg transition-all duration-500">
@@ -131,7 +131,7 @@ const Workflow = () => {
           ))}
           
           {/* Premium Models Card */}
-          <div className="group futuristic-card p-6 sm:p-8 flex flex-col items-center justify-center transition-all duration-500 hover:-translate-y-2 bg-gradient-to-br from-primary/10 to-accent/10">
+          <div className="group futuristic-card p-6 sm:p-8 flex flex-col items-center justify-center transition-all duration-500 hover:-translate-y-2 bg-gradient-to-br from-primary/10 to-orange-600/10">
             <div className="w-16 h-16 sm:w-20 sm:h-20 mx-auto mb-4 sm:mb-6 gradient-primary rounded-2xl flex items-center justify-center group-hover:scale-110 group-hover:shadow-glow transition-all duration-500">
               <span className="text-2xl sm:text-3xl font-bold text-foreground">+4</span>
             </div>

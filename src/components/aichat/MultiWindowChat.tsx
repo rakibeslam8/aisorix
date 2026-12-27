@@ -391,7 +391,7 @@ const MultiWindowChat = () => {
           disabled={chatWindows.length >= 4}
           className={cn(
             "flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl transition-all duration-200",
-            "bg-gradient-to-r from-primary to-accent text-primary-foreground",
+            "bg-gradient-to-r from-primary to-orange-600 text-primary-foreground",
             "hover:shadow-glow disabled:opacity-50 text-sm",
           )}
         >
@@ -498,7 +498,7 @@ const ChatWindowPanel = ({ window, canClose }: ChatWindowPanelProps) => {
       case "system":
         return "from-amber-500 to-orange-500";
       default:
-        return "from-primary to-accent";
+        return "from-primary to-orange-600";
     }
   };
 

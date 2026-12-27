@@ -12,7 +12,7 @@ interface Data {
   paymentMethods: Array<{ method: string; count: number }>;
 }
 
-const COLORS = ["#6366f1", "#06b6d4", "#10b981", "#f59e0b", "#ef4444", "#8b5cf6"];
+const COLORS = ["#ff7522", "#e55f0f", "#10b981", "#f59e0b", "#ef4444", "#8b5cf6"];
 
 export default function AdminRevenue() {
   const [data, setData] = useState<Data | null>(null);
@@ -81,7 +81,7 @@ export default function AdminRevenue() {
                 <XAxis dataKey="method" stroke="#64748b" fontSize={12} />
                 <YAxis stroke="#64748b" fontSize={12} />
                 <Tooltip contentStyle={{ background: "#fff", border: "1px solid #e2e8f0", color: "#0f172a" }} />
-                <Bar dataKey="count" fill="#6366f1" />
+                <Bar dataKey="count" fill="#ff7522" />
               </BarChart>
             </ResponsiveContainer>
           </div>

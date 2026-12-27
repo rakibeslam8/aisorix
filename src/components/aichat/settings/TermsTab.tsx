@@ -53,7 +53,7 @@ const TermsTab = () => {
       </div>
 
       {/* Introduction Card */}
-      <div className={cn("p-4 rounded-xl mb-4 sm:mb-5", "bg-gradient-to-br from-primary/5 to-accent/5 border border-primary/20")}>
+      <div className={cn("p-4 rounded-xl mb-4 sm:mb-5", "bg-gradient-to-br from-primary/5 to-orange-600/5 border border-primary/20")}>
         <p className="text-sm text-muted-foreground leading-relaxed">
           {bn ? 'AI Sorix এ স্বাগতম। এই ব্যবহারের শর্তাবলী আমাদের পরিষেবায় আপনার প্রবেশাধিকার এবং ব্যবহার নিয়ন্ত্রণ করে। AI Sorix ব্যবহার করে, আপনি এই শর্তাবলীতে সম্মত হচ্ছেন।' : 'Welcome to AI Sorix. These Terms of Use govern your access to and use of our services. By using AI Sorix, you agree to these terms. Please review them carefully.'}
         </p>

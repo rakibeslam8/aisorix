@@ -56,7 +56,7 @@ export default function AdminAIUsage() {
               <YAxis stroke="#64748b" fontSize={12} />
               <Tooltip contentStyle={{ background: "#fff", border: "1px solid #e2e8f0", color: "#0f172a" }} />
               <Legend />
-              <Bar dataKey="calls" fill="#6366f1" name="Calls" />
+              <Bar dataKey="calls" fill="#ff7522" name="Calls" />
               <Bar dataKey="errors" fill="#ef4444" name="Errors" />
             </BarChart>
           </ResponsiveContainer>

@@ -73,7 +73,7 @@ const ModelSelector = () => {
         )}
       >
         {isSmartAuto ? (
-          <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-lg flex items-center justify-center bg-gradient-to-br from-primary to-accent">
+          <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-lg flex items-center justify-center bg-gradient-to-br from-primary to-orange-600">
             <Sparkles className="w-4 h-4 text-primary-foreground" />
           </div>
         ) : (
@@ -214,11 +214,11 @@ const SmartAutoItem = ({ model, isSelected, onSelect, isMobile }: { model: Model
         "w-full flex items-center gap-3 transition-all duration-200 text-left rounded-xl",
         isMobile ? "px-4 py-4 active:scale-[0.98]" : "px-3 py-2.5",
         isSelected
-          ? "bg-gradient-to-r from-primary/15 to-accent/15 border-2 border-primary/50 shadow-sm"
-          : "bg-gradient-to-r from-primary/5 to-accent/5 border border-primary/20 hover:border-primary/40",
+          ? "bg-gradient-to-r from-primary/15 to-orange-600/15 border-2 border-primary/50 shadow-sm"
+          : "bg-gradient-to-r from-primary/5 to-orange-600/5 border border-primary/20 hover:border-primary/40",
       )}
     >
-      <div className={cn("rounded-xl flex items-center justify-center bg-gradient-to-br from-primary to-accent flex-shrink-0", isMobile ? "w-10 h-10" : "w-8 h-8")}>
+      <div className={cn("rounded-xl flex items-center justify-center bg-gradient-to-br from-primary to-orange-600 flex-shrink-0", isMobile ? "w-10 h-10" : "w-8 h-8")}>
         <Sparkles className={cn("text-primary-foreground", isMobile ? "w-5 h-5" : "w-4 h-4")} />
       </div>
       <div className="flex-1 min-w-0">

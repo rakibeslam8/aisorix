@@ -232,7 +232,7 @@ const PaymentSuccess = () => {
             {verified && planName && (
               <div className={cn(
                 'rounded-2xl p-6 mb-6 border backdrop-blur-sm',
-                'bg-gradient-to-br from-primary/10 via-background to-accent/10',
+                'bg-gradient-to-br from-primary/10 via-background to-orange-600/10',
                 'border-primary/30'
               )}>
                 <div className="flex items-center justify-center gap-3 mb-3">
@@ -277,7 +277,7 @@ const PaymentSuccess = () => {
             size="lg"
             className={cn(
               'w-full h-12 text-base font-semibold rounded-xl',
-              'bg-gradient-to-r from-primary via-primary to-accent',
+              'bg-gradient-to-r from-primary via-primary to-orange-600',
               'hover:shadow-lg hover:shadow-primary/30 transition-all duration-300',
               'group'
             )}
