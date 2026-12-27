@@ -60,18 +60,18 @@ export default function AdminUserProfile() {
 
   return (
     <div className="space-y-4">
-      <Link to="/admin/users" className="text-sm text-slate-500 hover:text-slate-900 inline-flex items-center gap-1">
+      <Link to="/admin/users" className="text-sm text-muted-foreground hover:text-foreground inline-flex items-center gap-1">
         <ArrowLeft className="w-3.5 h-3.5" /> Back to users
       </Link>
 
       <Card className="p-6 flex items-start justify-between gap-4">
         <div>
           <div className="text-xl font-bold">{data.profile?.full_name || "(Unnamed)"}</div>
-          <div className="text-sm text-slate-500">{data.auth?.email}</div>
+          <div className="text-sm text-muted-foreground">{data.auth?.email}</div>
           <div className="mt-3 flex gap-2 flex-wrap">
             <Badge variant="outline">{sub?.plan_id ?? "free"}</Badge>
             <Badge variant={sub?.status === "active" ? "secondary" : "destructive"}>{sub?.status ?? "—"}</Badge>
-            <span className="text-xs text-slate-500">Joined {new Date(data.auth?.createdAt).toLocaleDateString()}</span>
+            <span className="text-xs text-muted-foreground">Joined {new Date(data.auth?.createdAt).toLocaleDateString()}</span>
           </div>
         </div>
         <div className="flex gap-2 flex-wrap">
@@ -95,20 +95,20 @@ export default function AdminUserProfile() {
             <Card className="p-5">
               <h3 className="text-sm font-semibold mb-3">Account</h3>
               <dl className="text-sm space-y-1.5">
-                <div className="flex justify-between"><dt className="text-slate-500">Email</dt><dd>{data.auth?.email}</dd></div>
-                <div className="flex justify-between"><dt className="text-slate-500">Country</dt><dd>{data.profile?.country_code ?? "—"}</dd></div>
-                <div className="flex justify-between"><dt className="text-slate-500">Phone</dt><dd>{data.profile?.phone ?? "—"}</dd></div>
-                <div className="flex justify-between"><dt className="text-slate-500">Last sign-in</dt><dd>{data.auth?.lastSignInAt ? new Date(data.auth.lastSignInAt).toLocaleString() : "—"}</dd></div>
+                <div className="flex justify-between"><dt className="text-muted-foreground">Email</dt><dd>{data.auth?.email}</dd></div>
+                <div className="flex justify-between"><dt className="text-muted-foreground">Country</dt><dd>{data.profile?.country_code ?? "—"}</dd></div>
+                <div className="flex justify-between"><dt className="text-muted-foreground">Phone</dt><dd>{data.profile?.phone ?? "—"}</dd></div>
+                <div className="flex justify-between"><dt className="text-muted-foreground">Last sign-in</dt><dd>{data.auth?.lastSignInAt ? new Date(data.auth.lastSignInAt).toLocaleString() : "—"}</dd></div>
               </dl>
             </Card>
             <Card className="p-5">
               <h3 className="text-sm font-semibold mb-3">Subscription</h3>
               <dl className="text-sm space-y-1.5">
-                <div className="flex justify-between"><dt className="text-slate-500">Plan</dt><dd>{sub?.plan_id ?? "—"}</dd></div>
-                <div className="flex justify-between"><dt className="text-slate-500">Status</dt><dd>{sub?.status ?? "—"}</dd></div>
-                <div className="flex justify-between"><dt className="text-slate-500">Amount</dt><dd>{sub?.currency} {sub?.amount}</dd></div>
-                <div className="flex justify-between"><dt className="text-slate-500">Tokens used</dt><dd>{(sub?.tokens_used ?? 0).toLocaleString()}</dd></div>
-                <div className="flex justify-between"><dt className="text-slate-500">Renews</dt><dd>{sub?.current_period_end ? new Date(sub.current_period_end).toLocaleDateString() : "—"}</dd></div>
+                <div className="flex justify-between"><dt className="text-muted-foreground">Plan</dt><dd>{sub?.plan_id ?? "—"}</dd></div>
+                <div className="flex justify-between"><dt className="text-muted-foreground">Status</dt><dd>{sub?.status ?? "—"}</dd></div>
+                <div className="flex justify-between"><dt className="text-muted-foreground">Amount</dt><dd>{sub?.currency} {sub?.amount}</dd></div>
+                <div className="flex justify-between"><dt className="text-muted-foreground">Tokens used</dt><dd>{(sub?.tokens_used ?? 0).toLocaleString()}</dd></div>
+                <div className="flex justify-between"><dt className="text-muted-foreground">Renews</dt><dd>{sub?.current_period_end ? new Date(sub.current_period_end).toLocaleDateString() : "—"}</dd></div>
               </dl>
             </Card>
           </div>
@@ -117,13 +117,13 @@ export default function AdminUserProfile() {
         <TabsContent value="billing">
           <Card className="p-5">
             <h3 className="text-sm font-semibold mb-3">Payment history</h3>
-            {data.payments.length === 0 ? <div className="text-sm text-slate-500">No payments yet.</div> : (
+            {data.payments.length === 0 ? <div className="text-sm text-muted-foreground">No payments yet.</div> : (
               <div className="space-y-2 text-sm">
                 {data.payments.map((p: any) => (
-                  <div key={p.id} className="flex justify-between border-b border-slate-100 py-2">
+                  <div key={p.id} className="flex justify-between border-b border-border py-2">
                     <div>
                       <div className="font-medium">{p.gateway} · {p.plan_id ?? "—"}</div>
-                      <div className="text-xs text-slate-500">{new Date(p.created_at).toLocaleString()}</div>
+                      <div className="text-xs text-muted-foreground">{new Date(p.created_at).toLocaleString()}</div>
                     </div>
                     <div className="text-right">
                       <div className="font-mono">{p.currency} {p.amount}</div>
@@ -138,13 +138,13 @@ export default function AdminUserProfile() {
 
         <TabsContent value="tickets">
           <Card className="p-5">
-            {data.tickets.length === 0 ? <div className="text-sm text-slate-500">No tickets.</div> : (
+            {data.tickets.length === 0 ? <div className="text-sm text-muted-foreground">No tickets.</div> : (
               <div className="space-y-2 text-sm">
                 {data.tickets.map((t: any) => (
-                  <div key={t.id} className="flex justify-between border-b border-slate-100 py-2">
+                  <div key={t.id} className="flex justify-between border-b border-border py-2">
                     <div>
                       <div className="font-medium">{t.subject || "(No subject)"}</div>
-                      <div className="text-xs text-slate-500">{new Date(t.created_at).toLocaleString()}</div>
+                      <div className="text-xs text-muted-foreground">{new Date(t.created_at).toLocaleString()}</div>
                     </div>
                     <Badge variant="outline">{t.status}</Badge>
                   </div>
@@ -156,15 +156,15 @@ export default function AdminUserProfile() {
 
         <TabsContent value="audit">
           <Card className="p-5">
-            {data.auditLog.length === 0 ? <div className="text-sm text-slate-500">No admin actions yet.</div> : (
+            {data.auditLog.length === 0 ? <div className="text-sm text-muted-foreground">No admin actions yet.</div> : (
               <div className="space-y-2 text-sm">
                 {data.auditLog.map((a: any) => (
-                  <div key={a.id} className="border-b border-slate-100 py-2">
+                  <div key={a.id} className="border-b border-border py-2">
                     <div className="flex justify-between">
                       <div className="font-medium">{a.action}</div>
-                      <div className="text-xs text-slate-500">{new Date(a.created_at).toLocaleString()}</div>
+                      <div className="text-xs text-muted-foreground">{new Date(a.created_at).toLocaleString()}</div>
                     </div>
-                    <div className="text-xs text-slate-500">by {a.actor_email} from {a.ip}</div>
+                    <div className="text-xs text-muted-foreground">by {a.actor_email} from {a.ip}</div>
                   </div>
                 ))}
               </div>
