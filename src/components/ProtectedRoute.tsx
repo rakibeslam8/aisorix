@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { Navigate, useLocation } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
-import { useChatStore, type UserPlan } from "@/stores/chatStore";
+import { useChatStore, applyPlanLimits, getPlanTokenLimit, type UserPlan } from "@/stores/chatStore";
 import { supabase } from "@/integrations/supabase/client";
 import { useChatSync } from "@/hooks/useChatSync";
 import { isSubscriptionCurrent } from "@/lib/subscriptionStatus";
@@ -41,15 +41,6 @@ const ProtectedRoute = ({ children }: ProtectedRouteProps) => {
       const actualPlan: UserPlan = paid?.plan_id as UserPlan || 'free';
       const dbTokensUsed = typeof (subscription as any)?.tokens_used === 'number' ? (subscription as any).tokens_used : storeUser.tokensUsed;
 
-      const planTokenLimits: Record<UserPlan, number> = {
-        free: 15000,
-        basic: 800000,
-        pro: 1500000,
-        premium: 3000000,
-        premium_plus: 7000000,
-        max: 17000000,
-        enterprise: 50000000,
-      };
 
       setUser({
         id: user.id,
@@ -58,7 +49,7 @@ const ProtectedRoute = ({ children }: ProtectedRouteProps) => {
         avatar: profile?.avatar_url || undefined,
         plan: actualPlan,
         tokensUsed: dbTokensUsed,
-        tokensLimit: planTokenLimits[actualPlan],
+        tokensLimit: getPlanTokenLimit(actualPlan),
       });
     };
 
@@ -67,14 +58,21 @@ const ProtectedRoute = ({ children }: ProtectedRouteProps) => {
     }
   }, [user, isAuthenticated, setUser, setUserPlan]);
 
+  // Limits edited in Admin > Settings > Limits (falls back silently to the built-in numbers).
+  useEffect(() => {
+    if (!user?.id) return;
+    const rpc = (supabase as unknown as { rpc: (fn: string) => Promise<{ data: unknown; error: unknown }> }).rpc.bind(supabase);
+    rpc("get_public_plan_limits").then(({ data, error }) => {
+      if (error || !applyPlanLimits(data)) return;
+      const store = useChatStore.getState();
+      store.setUser({ ...store.user });
+    }).catch(() => { /* keep built-in limits */ });
+  }, [user?.id]);
+
   // Realtime: instantly reflect admin-driven plan/status changes
   useEffect(() => {
     if (!user?.id) return;
     const uid = user.id;
-    const planTokenLimits: Record<UserPlan, number> = {
-      free: 15000, basic: 800000, pro: 1500000, premium: 3000000,
-      premium_plus: 7000000, max: 17000000, enterprise: 50000000,
-    };
     const refresh = async () => {
       const { data: subscription } = await supabase
         .from("subscriptions")
@@ -93,7 +91,7 @@ const ProtectedRoute = ({ children }: ProtectedRouteProps) => {
         ...current,
         plan: actualPlan,
         tokensUsed: (subscription as any)?.tokens_used ?? current.tokensUsed,
-        tokensLimit: planTokenLimits[actualPlan],
+        tokensLimit: getPlanTokenLimit(actualPlan),
       });
     };
     const channel = supabase
