@@ -32,7 +32,7 @@ import { cn } from "@/lib/utils";
 import { useTranslation } from "@/lib/translations";
 import { useAuth } from "@/contexts/AuthContext";
 import { useNavigate, Link } from "react-router-dom";
-import sorixLogo from "@/assets/logo.png";
+import sorixLogo from "@/assets/logo.svg";
 import { useUserProfile } from "@/hooks/useUserProfile";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Button } from "@/components/ui/button";

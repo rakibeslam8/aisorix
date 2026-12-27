@@ -56,7 +56,7 @@ import { useAuth } from "../contexts/AuthContext";
 import { useEmployeeRole } from "../hooks/useEmployeeRole";
 import { useUserProfile } from "../hooks/useUserProfile";
 import ThemeToggle from "./ThemeToggle";
-import logo from "../assets/logo.png";
+import logo from "../assets/logo.svg";
 import {
     DropdownMenu,
     DropdownMenuContent,

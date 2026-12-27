@@ -7,7 +7,7 @@ import {
 } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { Button } from "@/components/ui/button";
-import logo from "@/assets/logo.png";
+import logo from "@/assets/logo.svg";
 import { useAdminRoles } from "../hooks/useAdminRoles";
 import DateRangePicker from "../components/DateRangePicker";
 import { AdminRole } from "../lib/adminApi";

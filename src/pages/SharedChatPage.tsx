@@ -6,7 +6,7 @@ import MarkdownRenderer from '@/components/aichat/MarkdownRenderer';
 import { ModelIcon } from '@/components/aichat/ModelIcons';
 import { cn } from '@/lib/utils';
 import { Send, ArrowLeft, MessageCircle, Loader2, User } from 'lucide-react';
-import sorixLogo from '@/assets/logo.png';
+import sorixLogo from '@/assets/logo.svg';
 import SEOHead from '@/components/SEOHead';
 
 interface SharedMessage {

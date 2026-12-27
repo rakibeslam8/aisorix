@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { useAuth } from "@/contexts/AuthContext";
 import { toast } from "sonner";
-import logo from "../assets/logo.png";
+import logo from "../assets/logo.svg";
 import { consumePostAuthRedirect } from "@/lib/authRedirect";
 
 const Login = () => {

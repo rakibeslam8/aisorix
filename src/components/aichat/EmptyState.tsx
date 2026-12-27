@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Sparkles, Zap, MessageSquare, Code } from 'lucide-react';
-import sorixLogo from '@/assets/logo.png';
+import sorixLogo from '@/assets/logo.svg';
 import { cn } from '@/lib/utils';
 import { useChatStore } from '@/stores/chatStore';
 import { translations } from '@/lib/translations';

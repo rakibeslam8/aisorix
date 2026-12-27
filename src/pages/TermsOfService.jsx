@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowLeft, FileText, Mail, MapPin, Calendar, AlertTriangle, Home, ChevronRight } from "lucide-react";
 import { useLanguage } from "../contexts/LanguageContext";
 import SEOHead from "@/components/SEOHead";
-import logo from "../assets/logo.png";
+import logo from "../assets/logo.svg";
 
 const TermsOfService = () => {
   const { language } = useLanguage();

@@ -1,7 +1,7 @@
 import React from "react";
 import { Users, Target, Lightbulb, Globe, Rocket, Heart, Code, Briefcase, Star } from "lucide-react";
 import { useLanguage } from "../contexts/LanguageContext";
-import logo from "../assets/logo.png";
+import logo from "../assets/logo.svg";
 
 const AboutUs = () => {
   const { language } = useLanguage();
@@ -99,8 +99,7 @@ const AboutUs = () => {
         {/* Logo and Mission */}
         <div className="flex flex-col lg:flex-row items-center gap-8 lg:gap-12 mb-12">
           <div className="relative group">
-            <div className="absolute inset-0 gradient-primary blur-3xl opacity-20 group-hover:opacity-40 transition-opacity duration-500 scale-150" />
-            <div className="relative futuristic-card p-8 sm:p-12 rounded-3xl">
+            <div className="relative p-4 sm:p-6">
               <img src={logo} alt="AI Sorix" className="w-32 h-32 sm:w-40 sm:h-40 object-contain animate-float-slow" />
             </div>
           </div>

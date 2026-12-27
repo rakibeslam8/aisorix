@@ -13,7 +13,7 @@ import {
   PerplexityLogo,
   MistralLogo,
 } from "./AIModelLogos";
-import logo from "../assets/logo.png";
+import logo from "../assets/logo.svg";
 import AnnouncementBanner from "@/components/AnnouncementBanner";
 
 const rotatingWords = {
@@ -106,7 +106,6 @@ const Hero = () => {
         {/* Logo with Glow Effect */}
         <div className="flex justify-center mb-6 sm:mb-8">
           <div className="relative group">
-            <div className="absolute inset-0 gradient-primary blur-2xl opacity-30 group-hover:opacity-50 transition-opacity duration-500 scale-150" />
             <img
               src={logo}
               alt="AI Sorix"
@@ -114,7 +113,7 @@ const Hero = () => {
               height="144"
               fetchpriority="high"
               decoding="async"
-              className="relative w-20 h-20 sm:w-28 sm:h-28 md:w-36 md:h-36 object-contain drop-shadow-2xl animate-float-slow"
+              className="relative w-20 h-20 sm:w-28 sm:h-28 md:w-36 md:h-36 object-contain animate-float-slow"
             />
           </div>
         </div>

@@ -24,7 +24,7 @@ import {
   Clapperboard,
 } from "lucide-react";
 import { useLanguage } from "../contexts/LanguageContext";
-import logo from "../assets/logo.png";
+import logo from "../assets/logo.svg";
 import sslcommerzPayWith from "../assets/sslcommerz-paywith.png.asset.json";
 
 const Footer = () => {

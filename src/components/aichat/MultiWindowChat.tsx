@@ -25,7 +25,7 @@ import WindowModelSelector from "./WindowModelSelector";
 import { ModelIcon } from "./ModelIcons";
 import { chatApi } from "@/services/api";
 import { toast } from "@/hooks/use-toast";
-import sorixLogo from "@/assets/logo.png";
+import sorixLogo from "@/assets/logo.svg";
 import copy from "copy-to-clipboard";
 import { formatFileForPrompt } from "@/lib/fileParser";
 import SharedChatInput from "./SharedChatInput";
