@@ -22,7 +22,8 @@ export default function AdminSettings() {
   };
   const patch = (key: string, field: string, value: any) => setSettings((s) => ({ ...s, [key]: { ...(s[key] ?? {}), [field]: value } }));
 
-  const tabs = ["general", "branding", "email", "limits", "integrations"];
+  const tabs = ["general", "branding", "email", "limits", "session", "integrations"];
+  const SESSION_DEFAULTS: Record<string, number> = { window_hours: 5, free_tokens: 5000, basic_tokens: 150000, pro_tokens: 300000, premium_tokens: 600000, premium_plus_tokens: 1400000, max_tokens: 3400000, enterprise_tokens: 10000000, guest_tokens: 5000 };
 
   return (
     <Tabs defaultValue="general">
@@ -51,6 +52,14 @@ export default function AdminSettings() {
           <div key={k}><label className="text-xs text-slate-600 capitalize">{k.replace(/_/g, " ")}</label><Input type="number" value={settings.limits?.[k] ?? 0} onChange={(e) => patch("limits", k, Number(e.target.value))} /></div>
         ))}
         <Button onClick={() => save("limits")} disabled={busy}><Save className="w-4 h-4 mr-1" /> Save</Button>
+      </Card></TabsContent>
+
+      <TabsContent value="session"><Card className="p-5 bg-card border-border space-y-3">
+        <p className="text-sm text-muted-foreground">Rolling usage window on top of the monthly limits. Users reset themselves when the window ends.</p>
+        {Object.keys(SESSION_DEFAULTS).map((k) => (
+          <div key={k}><label className="text-xs text-muted-foreground capitalize">{k === "window_hours" ? "Window length (hours)" : k.replace(/_/g, " ") + " per window"}</label><Input type="number" value={settings.session_limits?.[k] ?? SESSION_DEFAULTS[k]} onChange={(e) => patch("session_limits", k, Number(e.target.value))} /></div>
+        ))}
+        <Button onClick={() => save("session_limits")} disabled={busy}><Save className="w-4 h-4 mr-1" /> Save</Button>
       </Card></TabsContent>
 
       <TabsContent value="integrations"><Card className="p-5 bg-white border-slate-200 space-y-3">

@@ -46,6 +46,9 @@ export const chatApi = {
 
       if (!response.ok) {
         const errorData = await response.json().catch(() => ({ error: 'Unknown error' }));
+        if (errorData.error === 'SESSION_LIMIT_REACHED') {
+          throw new Error(`SESSION_LIMIT_REACHED|${errorData.resets_at ?? ''}|${errorData.window_hours ?? ''}`);
+        }
         throw new Error(errorData.error || `HTTP error: ${response.status}`);
       }
 

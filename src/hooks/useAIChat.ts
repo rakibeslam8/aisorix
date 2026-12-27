@@ -11,6 +11,7 @@ import { shouldApplySmartRouting, getWorkerModelForPlan, resolveSmartAutoModel }
 import { generateCacheKey, getCachedResponse, setCachedResponse, simulateCachedStreaming } from '@/lib/responseCache';
 import { addGuestTokensRaw } from '@/hooks/useGuestSession';
 import { supabase } from '@/integrations/supabase/client';
+import { formatResetsIn } from '@/lib/sessionUsage';
 
 // Estimate tokens: ~4 characters per token (rough approximation)
 const estimateTokens = (text: string): number => {
@@ -331,7 +332,10 @@ export const useAIChat = () => {
               setError(errorMessage);
               setStreaming(false);
               
-              if (errorMessage.includes('TOKEN_LIMIT_REACHED')) {
+              if (errorMessage.includes('SESSION_LIMIT_REACHED')) {
+                const [, resetsAt] = errorMessage.split('|');
+                toast.error("⏱️ Session limit reached", { description: `Your usage resets in ${formatResetsIn(resetsAt || null)}. Upgrade your plan for a higher limit.` });
+              } else if (errorMessage.includes('TOKEN_LIMIT_REACHED')) {
                 toast.error("🪙 Token limit reached", { description: "You've used all your tokens for this period. Upgrade your plan to keep chatting." });
               } else if (errorMessage.includes('MODEL_NOT_ALLOWED')) {
                 toast.error("🔒 Model not on your plan", { description: "Choose another model or upgrade your plan." });
@@ -369,7 +373,10 @@ export const useAIChat = () => {
       setStreaming(false);
       
       if (err.name !== 'AbortError') {
-        if (errorMessage.includes('TOKEN_LIMIT_REACHED')) {
+        if (errorMessage.includes('SESSION_LIMIT_REACHED')) {
+          const [, resetsAt] = errorMessage.split('|');
+          toast.error("⏱️ Session limit reached", { description: `Your usage resets in ${formatResetsIn(resetsAt || null)}. Upgrade your plan for a higher limit.` });
+        } else if (errorMessage.includes('TOKEN_LIMIT_REACHED')) {
           toast.error("🪙 Token limit reached", { description: "You've used all your tokens for this period. Upgrade your plan to keep chatting." });
         } else if (errorMessage.includes('MODEL_NOT_ALLOWED')) {
           toast.error("🔒 Model not on your plan", { description: "Choose another model or upgrade your plan." });
