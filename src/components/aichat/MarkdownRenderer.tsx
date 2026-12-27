@@ -66,21 +66,15 @@ const markdownComponents = {
   },
   
   p: ({ children }: any) => (
-    <p className="mb-4 last:mb-0 leading-7 text-[15px]">{children}</p>
+    <p className="mb-4 last:mb-0 leading-[1.75] text-[16px]">{children}</p>
   ),
   
   h1: ({ children }: any) => (
-    <h1 className="text-2xl font-bold mb-4 mt-8 first:mt-0 text-foreground flex items-center gap-2">
-      <span className="w-1.5 h-6 bg-primary rounded-full" />
-      {children}
-    </h1>
+    <h1 className="text-2xl font-semibold mb-3 mt-7 first:mt-0 text-foreground">{children}</h1>
   ),
   
   h2: ({ children }: any) => (
-    <h2 className="text-xl font-bold mb-3 mt-6 first:mt-0 text-foreground flex items-center gap-2">
-      <span className="w-1 h-5 bg-primary/70 rounded-full" />
-      {children}
-    </h2>
+    <h2 className="text-xl font-semibold mb-3 mt-6 first:mt-0 text-foreground">{children}</h2>
   ),
   
   h3: ({ children }: any) => (
@@ -92,34 +86,35 @@ const markdownComponents = {
   ),
   
   ul: ({ children }: any) => (
-    <ul className="list-none mb-4 space-y-2 ml-0">{children}</ul>
+    <ul className="list-none mb-4 space-y-1.5 ml-0">{children}</ul>
   ),
   
-  ol: ({ children, start }: any) => (
-    <ol className="list-none mb-4 space-y-2 ml-0 counter-reset-list" start={start}>
-      {React.Children.map(children, (child, index) => {
-        if (React.isValidElement(child)) {
-          return React.cloneElement(child as React.ReactElement<any>, {
-            'data-index': (start || 1) + index
-          });
-        }
-        return child;
-      })}
-    </ol>
-  ),
+  ol: ({ children, start }: any) => {
+    let n = 0;
+    return (
+      <ol className="list-none mb-4 space-y-1.5 ml-0" start={start}>
+        {React.Children.map(children, (child) => {
+          if (React.isValidElement(child)) {
+            const idx = (start || 1) + n;
+            n += 1;
+            return React.cloneElement(child as React.ReactElement<any>, { 'data-index': idx });
+          }
+          return child;
+        })}
+      </ol>
+    );
+  },
   
   li: ({ children, ordered, 'data-index': dataIndex, ...props }: any) => {
     const isOrdered = dataIndex !== undefined;
     return (
-      <li className="leading-7 text-[15px] flex gap-3 items-start" {...props}>
+      <li className="leading-[1.75] text-[16px] flex gap-3 items-start" {...props}>
         {isOrdered ? (
-          <span className="flex-shrink-0 w-6 h-6 rounded-md bg-primary/10 text-primary text-xs font-semibold flex items-center justify-center mt-0.5">
-            {dataIndex}
-          </span>
+          <span className="flex-shrink-0 w-5 text-right text-muted-foreground font-medium tabular-nums">{dataIndex}.</span>
         ) : (
-          <span className="flex-shrink-0 w-1.5 h-1.5 rounded-full bg-primary mt-3" />
+          <span className="flex-shrink-0 w-1.5 h-1.5 rounded-full bg-muted-foreground/70 mt-[0.8em]" />
         )}
-        <span className="flex-1">{children}</span>
+        <span className="flex-1 min-w-0">{children}</span>
       </li>
     );
   },

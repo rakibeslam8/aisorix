@@ -58,7 +58,7 @@ const MessageList = () => {
         </div>
       )}
 
-      <div className="divide-y divide-border/30">
+      <div className="pt-2 sm:pt-4">
         {messages.map((message, index) => (
           <MessageBubble
             key={message.id}
@@ -69,7 +69,7 @@ const MessageList = () => {
           />
         ))}
       </div>
-      <div className="h-2 sm:h-4" />
+      <div className="h-6 sm:h-8" />
     </div>
   );
 };

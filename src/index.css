@@ -592,4 +592,13 @@ textarea {
   letter-spacing: -0.01em;
 }
 
+/* Chat: Claude-style reading serif for assistant replies and the greeting */
+.chat-serif {
+  font-family: 'Source Serif 4', Georgia, 'Noto Serif Bengali', 'Times New Roman', serif;
+  font-weight: 400;
+}
+.chat-composer-shadow {
+  box-shadow: 0 2px 18px -6px hsl(var(--foreground) / 0.16), 0 0 0 0.5px hsl(var(--foreground) / 0.04);
+}
+
 .text-balance { text-wrap: balance; }
