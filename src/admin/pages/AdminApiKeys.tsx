@@ -9,7 +9,7 @@ export default function AdminApiKeys() {
 
   return (
     <div className="space-y-4">
-      <p className="text-sm text-slate-600 flex items-center gap-2"><Key className="w-4 h-4" /> Configured backend secrets. Values are never exposed. Manage rotation via Lovable Cloud Settings → Secrets.</p>
+      <p className="text-sm text-muted-foreground flex items-center gap-2"><Key className="w-4 h-4" /> Configured backend secrets. Values are never exposed. Manage rotation via Lovable Cloud Settings → Secrets.</p>
       <DataTable rows={items} columns={[
         { key: "name", header: "Secret", render: (r) => <span className="font-mono text-xs">{r.name}</span> },
         { key: "present", header: "Status", render: (r) => (

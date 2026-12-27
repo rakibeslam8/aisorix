@@ -37,7 +37,7 @@ export default function AdminAudit() {
           <SelectContent><SelectItem value="all">All</SelectItem><SelectItem value="info">Info</SelectItem><SelectItem value="warn">Warn</SelectItem><SelectItem value="high">High</SelectItem></SelectContent>
         </Select>
         <Button onClick={load}>Filter</Button>
-        <span className="text-xs text-slate-500 ml-auto">{total} total</span>
+        <span className="text-xs text-muted-foreground ml-auto">{total} total</span>
       </div>
       <DataTable rows={logs} onRowClick={setActive} columns={[
         { key: "created_at", header: "When", render: (r) => new Date(r.created_at).toLocaleString() },
@@ -51,11 +51,11 @@ export default function AdminAudit() {
           <SheetHeader><SheetTitle>Audit entry</SheetTitle></SheetHeader>
           {active && (
             <div className="mt-4 space-y-3 text-sm">
-              <div><span className="text-slate-500">When:</span> {new Date(active.created_at).toLocaleString()}</div>
-              <div><span className="text-slate-500">Actor:</span> {active.actor_email}</div>
-              <div><span className="text-slate-500">Action:</span> <span className="font-mono">{active.action}</span></div>
-              <div><span className="text-slate-500">Resource:</span> {active.resource} {active.resource_id && <span className="text-xs font-mono text-slate-400">({active.resource_id})</span>}</div>
-              <div><span className="text-slate-500">IP:</span> {active.ip}</div>
+              <div><span className="text-muted-foreground">When:</span> {new Date(active.created_at).toLocaleString()}</div>
+              <div><span className="text-muted-foreground">Actor:</span> {active.actor_email}</div>
+              <div><span className="text-muted-foreground">Action:</span> <span className="font-mono">{active.action}</span></div>
+              <div><span className="text-muted-foreground">Resource:</span> {active.resource} {active.resource_id && <span className="text-xs font-mono text-muted-foreground">({active.resource_id})</span>}</div>
+              <div><span className="text-muted-foreground">IP:</span> {active.ip}</div>
               <JsonDiff previous={active.previous_value} next={active.new_value} />
             </div>
           )}

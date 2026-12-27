@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useRef } from 'react';
+import React, { useState, useCallback, useRef, useEffect } from 'react';
 import { useAutoFocusInput } from '@/hooks/useAutoFocusInput';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Plus, Mic, Send, X, Image as ImageIcon, Paperclip, Square, Sparkles, Camera, Loader2, Upload, Heart, Settings2 } from 'lucide-react';
@@ -19,9 +19,11 @@ interface ChatInputProps {
   disabled?: boolean;
   onOpenVoiceMode?: () => void;
   onStop?: () => void;
+  /** Fill the box with text (e.g. from a suggestion chip). A new nonce re-applies the same text. */
+  prefill?: { text: string; nonce: number } | null;
 }
 
-const ChatInput = ({ onSend, disabled, onOpenVoiceMode, onStop }: ChatInputProps) => {
+const ChatInput = ({ onSend, disabled, onOpenVoiceMode, onStop, prefill }: ChatInputProps) => {
   const [input, setInput] = useState('');
   const [showAttachMenu, setShowAttachMenu] = useState(false);
   const [showToolsMenu, setShowToolsMenu] = useState(false);
@@ -38,6 +40,12 @@ const ChatInput = ({ onSend, disabled, onOpenVoiceMode, onStop }: ChatInputProps
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const dropZoneRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!prefill?.text) return;
+    setInput(prefill.text);
+    requestAnimationFrame(() => textareaRef.current?.focus());
+  }, [prefill?.nonce]); // eslint-disable-line react-hooks/exhaustive-deps
   
   const {
     isStreaming,
@@ -524,10 +532,10 @@ const ChatInput = ({ onSend, disabled, onOpenVoiceMode, onStop }: ChatInputProps
       
       {/* Input Container - Gemini-style stacked layout */}
       <div className={cn(
-        'relative flex flex-col rounded-3xl border transition-all duration-200',
-        'bg-muted/40 border-border/50',
-        'focus-within:border-primary/40 focus-within:bg-muted/60',
-        'shadow-sm px-2 sm:px-3 pt-1 pb-1.5',
+        'relative flex flex-col rounded-[1.6rem] border transition-all duration-200',
+        'bg-white/70 dark:bg-card border-border/70 chat-composer-shadow',
+        'focus-within:border-primary/50',
+        'px-2 sm:px-3 pt-1.5 pb-2',
         isDragOver && 'border-primary bg-primary/5'
       )}>
         {/* Image Input */}
@@ -712,9 +720,9 @@ const ChatInput = ({ onSend, disabled, onOpenVoiceMode, onStop }: ChatInputProps
               onClick={isStreaming ? (onStop || (() => {})) : handleSend}
               disabled={disabled || isParsing || (!isStreaming && !input.trim() && pendingAttachments.length === 0)}
               className={cn(
-                'p-2 sm:p-2.5 rounded-full transition-all duration-200',
+                'p-2 sm:p-2.5 rounded-xl transition-all duration-200',
                 input.trim() || pendingAttachments.length > 0 || isStreaming
-                  ? 'bg-foreground text-background hover:opacity-90'
+                  ? 'bg-primary text-primary-foreground hover:brightness-95'
                   : 'bg-muted text-muted-foreground opacity-50',
                 'disabled:opacity-30 disabled:cursor-not-allowed'
               )}

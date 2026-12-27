@@ -18,16 +18,15 @@ const MobileHeader = ({ onOpenSidebar, onNewChat }: MobileHeaderProps) => {
 
   return (
     <header className={cn(
-      'flex items-center justify-between px-3 py-2 border-b md:hidden',
-      'bg-background/95 backdrop-blur-md',
-      isPaidUser ? 'border-primary/20' : 'border-border'
+      'flex items-center justify-between px-3 py-2 md:hidden',
+      'bg-background/95 backdrop-blur-md'
     )}>
       {/* Left: Sidebar toggle */}
       <Button
-        variant="outline"
+        variant="ghost"
         size="icon"
         onClick={onOpenSidebar}
-        className="h-9 w-9 shrink-0 border-border"
+        className="h-9 w-9 shrink-0 text-muted-foreground"
       >
         <PanelLeft className="h-5 w-5" />
       </Button>
@@ -41,7 +40,7 @@ const MobileHeader = ({ onOpenSidebar, onNewChat }: MobileHeaderProps) => {
       <button
         onClick={() => navigate("/agent")}
         title="Sorix Agent"
-        className="h-10 w-10 flex items-center justify-center rounded-xl bg-muted/50 text-foreground hover:bg-muted transition-colors shrink-0"
+        className="h-10 w-10 flex items-center justify-center rounded-xl text-muted-foreground hover:text-foreground hover:bg-muted transition-colors shrink-0"
       >
         <Bot className="h-5 w-5" />
       </button>

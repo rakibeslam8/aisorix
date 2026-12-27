@@ -21,7 +21,7 @@ export default function AdminRevenue() {
   useEffect(() => { invokeAdmin<Data>("admin-revenue-overview").then((r) => { setData(r); setLoading(false); }).catch(() => setLoading(false)); }, []);
 
   if (loading) return <div className="flex items-center justify-center py-20"><Loader2 className="w-6 h-6 animate-spin" /></div>;
-  if (!data) return <div className="text-slate-500">No data.</div>;
+  if (!data) return <div className="text-muted-foreground">No data.</div>;
 
   const fmt = (n: number) => `$${n.toLocaleString()}`;
 
@@ -29,7 +29,7 @@ export default function AdminRevenue() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold">Revenue Dashboard</h1>
-        <p className="text-sm text-slate-500">Real-time MRR, ARR, churn and plan distribution.</p>
+        <p className="text-sm text-muted-foreground">Real-time MRR, ARR, churn and plan distribution.</p>
       </div>
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -42,7 +42,7 @@ export default function AdminRevenue() {
         <KpiCard label="Churn Rate" value={`${data.kpis.churn_rate}%`} tone={data.kpis.churn_rate > 10 ? "danger" : "default"} />
       </div>
 
-      <Card className="p-5 bg-white border-slate-200">
+      <Card className="p-5 bg-white border-border">
         <h3 className="font-semibold mb-4">MRR trend (12 months)</h3>
         <div className="h-72">
           <ResponsiveContainer>
@@ -58,7 +58,7 @@ export default function AdminRevenue() {
       </Card>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <Card className="p-5 bg-white border-slate-200">
+        <Card className="p-5 bg-white border-border">
           <h3 className="font-semibold mb-4">Plan distribution</h3>
           <div className="h-64">
             <ResponsiveContainer>
@@ -72,7 +72,7 @@ export default function AdminRevenue() {
             </ResponsiveContainer>
           </div>
         </Card>
-        <Card className="p-5 bg-white border-slate-200">
+        <Card className="p-5 bg-white border-border">
           <h3 className="font-semibold mb-4">Payment methods</h3>
           <div className="h-64">
             <ResponsiveContainer>

@@ -54,7 +54,7 @@ export default function AdminReviews() {
 
   return (
     <div className="space-y-4">
-      <p className="text-sm text-slate-600">
+      <p className="text-sm text-muted-foreground">
         New reviews wait here. Only approved reviews appear on the public Reviews page.
       </p>
       <div className="flex flex-wrap gap-2">
@@ -65,21 +65,21 @@ export default function AdminReviews() {
         ))}
       </div>
 
-      {loading ? <div className="text-sm text-slate-500">Loading…</div> : (
+      {loading ? <div className="text-sm text-muted-foreground">Loading…</div> : (
         <DataTable
           rows={visible}
           searchKeys={["name", "role", "review", "location"]}
-          empty={<span className="text-sm text-slate-500">No {filter === "all" ? "" : filter} reviews.</span>}
+          empty={<span className="text-sm text-muted-foreground">No {filter === "all" ? "" : filter} reviews.</span>}
           columns={[
             { key: "name", header: "Reviewer", render: (r) => (
-              <div><div className="font-medium">{r.name}</div><div className="text-xs text-slate-500">{r.role} · {r.location}</div></div>
+              <div><div className="font-medium">{r.name}</div><div className="text-xs text-muted-foreground">{r.role} · {r.location}</div></div>
             ) },
             { key: "rating", header: "Rating", render: (r) => (
               <span className="inline-flex items-center gap-1 text-amber-600"><Star className="w-3.5 h-3.5 fill-current" /> {r.rating}</span>
             ) },
-            { key: "review", header: "Review", render: (r) => <p className="text-sm text-slate-700 max-w-md whitespace-pre-wrap break-words">{r.review}</p> },
+            { key: "review", header: "Review", render: (r) => <p className="text-sm text-foreground max-w-md whitespace-pre-wrap break-words">{r.review}</p> },
             { key: "status", header: "Status", render: (r) => <StatusPill value={r.status} /> },
-            { key: "created_at", header: "Submitted", render: (r) => <span className="text-xs text-slate-500">{new Date(r.created_at).toLocaleDateString()}</span> },
+            { key: "created_at", header: "Submitted", render: (r) => <span className="text-xs text-muted-foreground">{new Date(r.created_at).toLocaleDateString()}</span> },
             { key: "actions", header: "", render: (r) => (
               <div className="flex gap-1 justify-end">
                 {r.status !== "approved" && (
